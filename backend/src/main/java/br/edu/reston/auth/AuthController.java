@@ -29,6 +29,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 
+// Endpoints de autenticação por sessão HTTP, encerramento e troca de senha própria
 @RestController
 @RequestMapping("/api/v1/auth")
 public class AuthController {
@@ -68,6 +69,7 @@ public class AuthController {
         if (request.getSession(false) != null) {
             request.changeSessionId();
         }
+        // Persiste explicitamente o contexto de segurança na sessão HTTP (exigido no Spring Security 6+)
         SecurityContext novoContexto = contexto.createEmptyContext();
         novoContexto.setAuthentication(autenticacao);
         contexto.setContext(novoContexto);
@@ -79,11 +81,13 @@ public class AuthController {
         return UsuarioLogado.de(usuario);
     }
 
+    // Retorna os dados e permissões do funcionário autenticado na sessão atual
     @GetMapping("/me")
     public UsuarioLogado quemSouEu(@AuthenticationPrincipal FuncionarioDetalhes usuario) {
         return UsuarioLogado.de(usuario);
     }
 
+    // Invalida a sessão HTTP e limpa o contexto de segurança do usuário
     @PostMapping("/logout")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void logout(@AuthenticationPrincipal FuncionarioDetalhes usuario, HttpServletRequest request, HttpServletResponse response) {
@@ -91,6 +95,7 @@ public class AuthController {
         new SecurityContextLogoutHandler().logout(request, response, contexto.getContext().getAuthentication());
     }
 
+    // Permite que o próprio usuário altere sua senha mediante validação da senha atual
     @PostMapping("/alterar-senha")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void alterarSenha(@Valid @RequestBody AlterarSenhaRequest dados, @AuthenticationPrincipal FuncionarioDetalhes usuario) {
