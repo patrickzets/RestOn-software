@@ -24,6 +24,7 @@ import br.edu.reston.reserva.ReservaRepository;
 import br.edu.reston.reserva.StatusReserva;
 import br.edu.reston.tempo.MesasAlteradas;
 
+// Orquestra o ciclo de vida do atendimento, transições de estado das mesas e auditoria
 @Service
 public class AtendimentoService {
 
@@ -66,6 +67,7 @@ public class AtendimentoService {
         if (antiga.getId().equals(nova.getId())) {
             throw new RegraDeNegocioException("O atendimento já está nesta mesa.");
         }
+        // Usa -1L pois a nova mesa não pode ter nenhuma reserva iminente vinculada
         garantirQuePodeSentar(nova, -1L);
 
         // A mesa de origem ainda precisa ser arrumada antes de voltar a ficar livre
@@ -89,6 +91,7 @@ public class AtendimentoService {
 
         atendimento.setEncerradoEm(Instant.now());
         atendimento.getMesa().setEstado(EstadoMesa.AGUARDANDO_LIBERACAO);
+        // Se o atendimento veio de uma reserva, marca a reserva como concluída no encerramento
         if (atendimento.getReserva() != null) {
             atendimento.getReserva().setStatus(StatusReserva.CONCLUIDA);
         }
@@ -108,6 +111,7 @@ public class AtendimentoService {
         String detalhes = "mesa=" + mesa.getNumero() + (reserva == null ? "" : ", reserva=" + reserva.getId());
         auditoria.registrar(autor.getId(), autor.getUsername(), "ATENDIMENTO_ABERTO", "atendimento",
                 String.valueOf(atendimento.getId()), detalhes);
+        // Notifica o painel em tempo real sobre a mudança de ocupação no salão
         eventos.publishEvent(new MesasAlteradas());
         return atendimento;
     }
