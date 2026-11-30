@@ -15,6 +15,7 @@ import br.edu.reston.atendimento.dto.TrocarMesaRequest;
 import br.edu.reston.auth.FuncionarioDetalhes;
 import jakarta.validation.Valid;
 
+// Toda a gestão de atendimento de salão é restrita à equipe operacional e gerência
 @RestController
 @RequestMapping("/api/v1")
 @PreAuthorize("hasAnyRole('ADMIN', 'GERENTE', 'GARCOM')")
@@ -26,18 +27,21 @@ public class AtendimentoController {
         this.servico = servico;
     }
 
+    // Inicia um novo atendimento na mesa (avulso ou vinculado a uma reserva ativa)
     @PostMapping("/mesas/{mesaId}/atendimentos")
     @ResponseStatus(HttpStatus.CREATED)
     public AtendimentoResposta abrir(@PathVariable Long mesaId, @AuthenticationPrincipal FuncionarioDetalhes autor) {
         return servico.abrir(mesaId, autor);
     }
 
+    // Transfere o atendimento em andamento e suas comandas para outra mesa livre
     @PostMapping("/atendimentos/{id}/trocar-mesa")
     public AtendimentoResposta trocarMesa(@PathVariable Long id, @Valid @RequestBody TrocarMesaRequest dados,
             @AuthenticationPrincipal FuncionarioDetalhes autor) {
         return servico.trocarMesa(id, dados.novaMesaId(), autor);
     }
 
+    // Finaliza o atendimento e libera a mesa (exige comandas já fechadas/pagas)
     @PostMapping("/atendimentos/{id}/encerrar")
     public AtendimentoResposta encerrar(@PathVariable Long id, @AuthenticationPrincipal FuncionarioDetalhes autor) {
         return servico.encerrar(id, autor);
