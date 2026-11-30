@@ -19,7 +19,7 @@ import br.edu.reston.funcionario.SenhaProvisoria;
 // Se o banco está sem funcionários, cria o admin. Sem RESTON_ADMIN_SENHA, gera uma
 // senha provisória e mostra no log só desta vez.
 @Component
-@Order(1)
+@Order(1) // Executa antes de outros runners de inicialização para garantir a existência do usuário mestre
 public class AdminInicial implements ApplicationRunner {
 
     private static final Logger log = LoggerFactory.getLogger(AdminInicial.class);
@@ -49,9 +49,11 @@ public class AdminInicial implements ApplicationRunner {
         boolean gerada = senhaConfigurada == null || senhaConfigurada.isBlank();
         String senha = gerada ? SenhaProvisoria.gerar() : senhaConfigurada;
         if (!gerada) {
+            // Senhas fornecidas externamente também precisam obedecer às regras de segurança
             PoliticaSenha.validar(senha, login);
         }
 
+        // O último argumento (gerada) marca a senha como provisória para forçar a troca no primeiro acesso
         Funcionario admin = funcionarios.save(new Funcionario("Administrador", login, codificador.encode(senha), Perfil.ADMIN, gerada));
         auditoria.registrar(admin.getId(), admin.getLogin(), "ADMIN_INICIAL_CRIADO", "funcionario", String.valueOf(admin.getId()),
                 gerada ? "senha provisória gerada" : "senha definida por variável de ambiente");
