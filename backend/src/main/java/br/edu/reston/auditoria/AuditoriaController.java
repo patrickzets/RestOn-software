@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+// Consulta à trilha de auditoria é restrita exclusivamente a administradores
 @RestController
 @RequestMapping("/api/v1/auditoria")
 @PreAuthorize("hasRole('ADMIN')")
@@ -17,6 +18,7 @@ public class AuditoriaController {
         this.auditoria = auditoria;
     }
 
+    // Lista os logs mais recentes com paginação e filtro parcial opcional pelo tipo de ação
     @GetMapping
     public PaginaResposta<AuditoriaResposta> listar(
             @RequestParam(defaultValue = "0") int pagina,
