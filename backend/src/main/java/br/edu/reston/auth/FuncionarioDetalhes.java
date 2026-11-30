@@ -11,6 +11,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import br.edu.reston.funcionario.Funcionario;
 import br.edu.reston.funcionario.Perfil;
 
+// Adapta o funcionário autenticado ao Spring Security sem manter a entidade JPA na sessão HTTP;
 // o hash da senha é apagado logo depois do login
 public class FuncionarioDetalhes implements UserDetails, CredentialsContainer {
 
@@ -39,7 +40,7 @@ public class FuncionarioDetalhes implements UserDetails, CredentialsContainer {
     public Perfil getPerfil() { return perfil; }
     public boolean isSenhaProvisoria() { return senhaProvisoria; }
 
-
+    // Converte o perfil do domínio no padrão de autoridade exigido pelo @PreAuthorize (ex.: ROLE_ADMIN)
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return List.of(new SimpleGrantedAuthority("ROLE_" + perfil.name()));
@@ -57,6 +58,7 @@ public class FuncionarioDetalhes implements UserDetails, CredentialsContainer {
     @Override
     public boolean isEnabled() { return ativo; }
 
+    // Chamado automaticamente pelo AuthenticationManager após validar a senha para não retê-la em memória
     @Override
     public void eraseCredentials() {
         senhaHash = null;
