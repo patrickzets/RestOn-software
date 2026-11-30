@@ -43,6 +43,7 @@ public class SegurancaConfig {
         return new DelegatingPasswordEncoder("argon2", Map.of("argon2", argon2, "bcrypt", new BCryptPasswordEncoder(12)));
     }
 
+    // Exposto como bean para o AuthController autenticar credenciais manualmente no endpoint /login
     @Bean
     AuthenticationManager gerenteDeAutenticacao(FuncionarioDetalhesService usuarios, PasswordEncoder codificador) {
         DaoAuthenticationProvider provedor = new DaoAuthenticationProvider(usuarios);
@@ -50,6 +51,7 @@ public class SegurancaConfig {
         return new ProviderManager(provedor);
     }
 
+    // Compartilhado entre a cadeia de filtros e o AuthController para persistir o login na sessão HTTP
     @Bean
     SecurityContextRepository repositorioDeContexto() {
         return new HttpSessionSecurityContextRepository();
@@ -65,6 +67,7 @@ public class SegurancaConfig {
 
         http
             .csrf(csrf -> csrf
+                // HttpOnly=false permite que o JavaScript da SPA leia o cookie e envie no cabeçalho X-XSRF-TOKEN
                 .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
                 .csrfTokenRequestHandler(tratadorCsrf))
             .securityContext(contexto -> contexto.securityContextRepository(repositorioDeContexto))
