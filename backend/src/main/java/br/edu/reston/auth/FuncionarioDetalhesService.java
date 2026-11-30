@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import br.edu.reston.funcionario.FuncionarioRepository;
 
+// Ponte entre o repositório de funcionários e o provedor de autenticação do Spring Security
 @Service
 public class FuncionarioDetalhesService implements UserDetailsService {
 
@@ -16,6 +17,7 @@ public class FuncionarioDetalhesService implements UserDetailsService {
         this.repositorio = repositorio;
     }
 
+    // Busca o funcionário ignorando maiúsculas/minúsculas e encapsula seus dados para a sessão
     @Override
     public UserDetails loadUserByUsername(String login) throws UsernameNotFoundException {
         return repositorio.findByLoginIgnoreCase(login)
