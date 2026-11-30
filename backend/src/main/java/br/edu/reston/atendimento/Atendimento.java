@@ -13,6 +13,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
 
+// Representa uma sessão de ocupação de uma mesa desde a abertura até o encerramento
 @Entity
 @Table(name = "atendimento")
 public class Atendimento {
@@ -28,15 +29,18 @@ public class Atendimento {
     @ManyToOne
     private Reserva reserva;
 
+    // ID do funcionário que iniciou o atendimento (imutável para auditoria)
     @Column(name = "aberto_por", nullable = false, updatable = false)
     private Long abertoPor;
 
     @Column(name = "aberto_em", nullable = false, updatable = false)
     private Instant abertoEm = Instant.now();
 
+    // Fica nulo enquanto o atendimento estiver em andamento
     @Column(name = "encerrado_em")
     private Instant encerradoEm;
 
+    // Controle de concorrência otimista para evitar alterações simultâneas na mesa
     @Version
     private Long version;
 
