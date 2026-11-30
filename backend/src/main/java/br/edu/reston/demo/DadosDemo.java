@@ -64,7 +64,7 @@ import br.edu.reston.reserva.dto.ReservaRequest;
 // Preenche um banco vazio com funcionários, cardápio, estoque, reservas, vendas dos últimos dias e
 // um restaurante "ao vivo" (mesas ocupadas, pedidos na cozinha e no bar, caixa aberto).
 @Component
-@Order(10)
+@Order(10) // Executa depois de AdminInicial (@Order(1)) para garantir que o admin já exista
 @ConditionalOnProperty(name = "reston.demo.ativo", havingValue = "true")
 public class DadosDemo implements ApplicationRunner {
 
@@ -143,6 +143,7 @@ public class DadosDemo implements ApplicationRunner {
 
     // Tudo numa transação só: se algo der errado, nada fica pela metade
     public void popular() {
+        // Trava de segurança para impedir carga de senhas conhecidas em ambiente HTTPS/produção
         if (producao) {
             log.error("Modo demonstração recusado: o cookie seguro (RESTON_COOKIE_SEGURO=true) indica ambiente de produção.");
             return;
@@ -178,6 +179,7 @@ public class DadosDemo implements ApplicationRunner {
         criarCardapio(gestao);
         configurarEstoque(gestao);
 
+        // Descarrega entidades JPA antes de popular o histórico diretamente via JDBC
         gerenciador.flush();
         Map<String, Integer> pesos = Map.ofEntries(
                 Map.entry("Cerveja Long Neck", 6), Map.entry("Batata Frita", 4), Map.entry("Caipirinha de Limão", 4),
@@ -206,9 +208,11 @@ public class DadosDemo implements ApplicationRunner {
         Long atendimento4 = criarMesaDaJuliana(mesas.get(4), atendente2, gestao);
         criarReservas(mesas, gestao, operador);
 
+        // Sincroniza e limpa o contexto JPA antes dos ajustes diretos de timestamp e estado via SQL
         gerenciador.flush();
         gerenciador.clear();
         ajustarHorarios(agora, atendimento2, atendimento4);
+        // Deixa a mesa 3 aguardando limpeza para exibir todos os estados possíveis no mapa do salão
         jdbc.update("update mesa set estado = 'AGUARDANDO_LIBERACAO' where id = ?", mesas.get(3));
 
         auditoria.registrar(gerente.getId(), gerente.getLogin(), "DADOS_DEMO_CRIADOS", null, null, "modo demonstração");
@@ -339,6 +343,7 @@ public class DadosDemo implements ApplicationRunner {
         chegadas.add(new Chegada(pedido.id(), minutosAtras));
     }
 
+    // Cria reservas futuras para hoje e próximos dias, incluindo uma com pagamento antecipado
     private void criarReservas(Map<Integer, Long> mesas, FuncionarioDetalhes gestao, FuncionarioDetalhes caixa) {
         ZonedDateTime proximaHora = ZonedDateTime.now(FUSO).truncatedTo(ChronoUnit.HOURS).plusHours(1);
         ZonedDateTime amanha = proximaHora.toLocalDate().plusDays(1).atStartOfDay(FUSO);
@@ -366,6 +371,7 @@ public class DadosDemo implements ApplicationRunner {
             Instant criado = agora.minus(chegada.minutosAtras(), ChronoUnit.MINUTES);
             jdbc.update("update pedido set criado_em = ? where id = ?", Timestamp.from(criado), chegada.pedidoId());
 
+            // Espaça cada transição de status em 2 minutos a partir da criação do pedido
             List<Long> passos = jdbc.queryForList("select id from pedido_historico where pedido_id = ? order by id", Long.class, chegada.pedidoId());
             for (int i = 0; i < passos.size(); i++) {
                 Instant quando = criado.plus(i * 2L, ChronoUnit.MINUTES);
