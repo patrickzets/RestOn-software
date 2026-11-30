@@ -51,7 +51,8 @@ public class SessaoValidaFilter extends OncePerRequestFilter {
                     sessao.invalidate();
                 }
             } else {
-                // Troca o usuário da sessão por um com os dados atuais (perfil, senha provisória...)
+                // Troca o usuário da requisição por um com os dados atuais (perfil, senha provisória...)
+                // para refletir mudanças de cargo/permissão sem obrigar novo login
                 FuncionarioDetalhes fresco = new FuncionarioDetalhes(atual.get());
                 SecurityContextHolder.getContext().setAuthentication(
                         UsernamePasswordAuthenticationToken.authenticated(fresco, null, fresco.getAuthorities()));
@@ -66,6 +67,7 @@ public class SessaoValidaFilter extends OncePerRequestFilter {
         cadeia.doFilter(request, response);
     }
 
+    // Interrompe o fluxo antes dos controllers retornando erro 403 padronizado (Problem Details)
     private void exigirTrocaDeSenha(HttpServletResponse response) throws IOException {
         response.setStatus(HttpServletResponse.SC_FORBIDDEN);
         response.setContentType(MediaType.APPLICATION_PROBLEM_JSON_VALUE);
