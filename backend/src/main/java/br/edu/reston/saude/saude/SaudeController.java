@@ -23,7 +23,7 @@ public class SaudeController {
 
     // Verifica a disponibilidade do serviço e retorna HTTP 503 caso o banco não responda
     @GetMapping
-    public ResponseEntity> verificar() {
+    public ResponseEntity<Map<String, Object>> verificar() {
         boolean bancoOk = bancoResponde();
 
         Map<String, Object> corpo = Map.of(
