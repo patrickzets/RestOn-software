@@ -5,6 +5,7 @@ import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
+// Dados de cada produto incluído no pedido com limites de quantidade e observação para preparo
 public record ItemRequest(
         @NotNull(message = "Escolha o produto.")
         Long produtoId,
