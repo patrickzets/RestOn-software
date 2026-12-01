@@ -10,6 +10,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
 
+// Entidade física de mesa do restaurante com numeração única, setor e estado de ocupação
 @Entity
 @Table(name = "mesa")
 public class Mesa {
@@ -34,10 +35,12 @@ public class Mesa {
     @Column(nullable = false, length = 30)
     private String setor = "Salão";
 
+    // Evita alterações simultâneas sobre o estado de ocupação da mesma mesa
     @Version
     private Long version;
 
     protected Mesa() {
+        // Exigido pelo JPA
     }
 
     public Mesa(int numero, int capacidade) {
