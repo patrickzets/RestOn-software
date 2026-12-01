@@ -27,10 +27,11 @@ import br.edu.reston.reserva.ReservaRepository;
 import br.edu.reston.reserva.StatusReserva;
 import br.edu.reston.tempo.MesasAlteradas;
 
+// Regras de negócio para ocupação, disponibilidade de reservas e ciclo de liberação das mesas
 @Service
 public class MesaService {
 
-    // Quanto tempo antes da reserva a mesa passa a aparecer como "reservada" e não aceita outro atendimento
+    // Quanto tempo antes da reserva a mesa passa a aparecer como reservada e não aceita outro atendimento
     public static final int ANTECEDENCIA_DA_RESERVA_MIN = 60;
 
     private final MesaRepository repositorio;
@@ -55,6 +56,7 @@ public class MesaService {
         this.eventos = eventos;
     }
 
+    // Agrega mesas, atendimentos ativos, próximas reservas e contadores operacionais em consultas em lote
     @Transactional(readOnly = true)
     public List<MesaResposta> listar() {
         Instant agora = Instant.now();
@@ -94,6 +96,7 @@ public class MesaService {
         return MesaResposta.de(mesa, null, null);
     }
 
+    // Atualiza dados cadastrais e impede desativar mesas ocupadas ou com reservas futuras
     @Transactional
     public MesaResposta atualizar(Long id, MesaRequest dados, FuncionarioDetalhes autor) {
         Mesa mesa = buscar(id);
