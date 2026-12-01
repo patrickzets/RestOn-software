@@ -1,5 +1,6 @@
 package Colaboradores;
 
+// Especialização de Funcionarios para profissionais do bar e preparo de bebidas
 public class Barman extends Funcionarios {
     private String especialidadeDrink;
 
