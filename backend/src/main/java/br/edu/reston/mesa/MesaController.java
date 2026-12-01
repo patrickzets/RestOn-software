@@ -22,6 +22,7 @@ import br.edu.reston.mesa.dto.MesaRequest;
 import br.edu.reston.mesa.dto.MesaResposta;
 import jakarta.validation.Valid;
 
+// Endpoints para consulta de disponibilidade, liberação e cadastro de mesas do salão
 @RestController
 @RequestMapping("/api/v1/mesas")
 @PreAuthorize("hasAnyRole('ADMIN', 'GERENTE', 'GARCOM')")
@@ -38,6 +39,7 @@ public class MesaController {
         return servico.listar();
     }
 
+    // Filtra mesas compatíveis com o horário e o número de pessoas para encaixe de reserva
     @GetMapping("/disponibilidade")
     public List<MesaResposta> disponiveis(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) Instant inicio,
@@ -60,6 +62,7 @@ public class MesaController {
         return servico.atualizar(id, dados, autor);
     }
 
+    // Conclui a higienização ou preparação e retorna a mesa ao estado livre
     @PostMapping("/{id}/liberar")
     public MesaResposta liberar(@PathVariable Long id, @AuthenticationPrincipal FuncionarioDetalhes autor) {
         return servico.liberar(id, autor);
