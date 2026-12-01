@@ -1,5 +1,6 @@
 package Colaboradores;
 
+// Classe base com os dados comuns e o comportamento padrão compartilhado entre todos os cargos
 public class Funcionarios {
     private String nome;
     private String cpf;
@@ -35,6 +36,7 @@ public class Funcionarios {
         this.salario = salario;
     }
 
+    // Comportamento padrão herdado ou sobrescrito pelas subclasses de cada cargo
     public void trabalhar() {
         System.out.println(nome + " está trabalhando.");
     }
