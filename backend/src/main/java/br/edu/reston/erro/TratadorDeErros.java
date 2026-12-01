@@ -13,9 +13,11 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
 
+// Centraliza o tratamento de exceções da API no formato padrão Problem Details
 @RestControllerAdvice
 public class TratadorDeErros {
 
+    // Agrupa os erros do Bean Validation por campo; putIfAbsent mantém a primeira mensagem caso haja mais de uma
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ProblemDetail campoInvalido(MethodArgumentNotValidException erro) {
         Map<String, String> campos = new LinkedHashMap<>();
@@ -63,11 +65,13 @@ public class TratadorDeErros {
         return ProblemDetail.forStatusAndDetail(HttpStatus.UNPROCESSABLE_ENTITY, erro.getMessage());
     }
 
+    // Intercepta uploads que ultrapassam o limite configurado no spring.servlet.multipart (fotos do cardápio)
     @ExceptionHandler(MaxUploadSizeExceededException.class)
     public ProblemDetail arquivoGrande(MaxUploadSizeExceededException erro) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.PAYLOAD_TOO_LARGE, "A imagem deve ter no máximo 5 MB.");
     }
 
+    // Disparada pelo @Version do JPA quando dois usuários editam o mesmo registro simultaneamente
     @ExceptionHandler(ObjectOptimisticLockingFailureException.class)
     public ProblemDetail alteradoPorOutraPessoa(ObjectOptimisticLockingFailureException erro) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, "Outra pessoa alterou este registro. Recarregue a tela e tente de novo.");
