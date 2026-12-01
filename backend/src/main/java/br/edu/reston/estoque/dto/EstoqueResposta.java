@@ -2,6 +2,7 @@ package br.edu.reston.estoque.dto;
 
 import br.edu.reston.cardapio.Produto;
 
+// Visão consolidada do saldo e da situação de abastecimento de um produto
 public record EstoqueResposta(
         Long produtoId,
         String nome,
@@ -10,8 +11,10 @@ public record EstoqueResposta(
         boolean controla,
         int quantidade,
         int minimo,
-        String situacao) { // OK, BAIXO ou ZERADO (nulo quando o produto não tem controle)
+        // OK, BAIXO ou ZERADO; nulo quando o produto não tem controle de estoque
+        String situacao) {
 
+    // Classifica como BAIXO sempre que o saldo atinge ou fica abaixo do mínimo configurado
     public static EstoqueResposta de(Produto p) {
         String situacao = null;
         if (p.isControlaEstoque()) {
