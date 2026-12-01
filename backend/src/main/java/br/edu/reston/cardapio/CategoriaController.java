@@ -20,22 +20,26 @@ import br.edu.reston.cardapio.dto.CategoriaRequest;
 import br.edu.reston.cardapio.dto.CategoriaResposta;
 import jakarta.validation.Valid;
 
+// Controla as operações relacionadas às categorias do cardápio.
 @RestController
 @RequestMapping("/api/v1/categorias")
 @PreAuthorize("hasAnyRole('ADMIN', 'GERENTE', 'GARCOM', 'CAIXA')")
 public class CategoriaController {
 
+    // Serviço que realiza as operações e regras relacionadas às categorias.
     private final CategoriaService servico;
 
     public CategoriaController(CategoriaService servico) {
         this.servico = servico;
     }
 
+    // Retorna todas as categorias cadastradas, seguindo a ordem definida.
     @GetMapping
     public List<CategoriaResposta> listar() {
         return servico.listar();
     }
 
+    // Cadastra uma nova categoria no cardápio.
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize("hasAnyRole('ADMIN', 'GERENTE')")
@@ -43,6 +47,7 @@ public class CategoriaController {
         return servico.criar(dados, autor);
     }
 
+    // Altera o nome de uma categoria já existente.
     @PutMapping("/{id}")
     @PreAuthorize("hasAnyRole('ADMIN', 'GERENTE')")
     public CategoriaResposta renomear(@PathVariable Long id, @Valid @RequestBody CategoriaRequest dados,
@@ -50,18 +55,21 @@ public class CategoriaController {
         return servico.renomear(id, dados, autor);
     }
 
+    //move a categoria uma posição para cima na ordem de exibição
     @PostMapping("/{id}/subir")
     @PreAuthorize("hasAnyRole('ADMIN', 'GERENTE')")
     public List<CategoriaResposta> subir(@PathVariable Long id, @AuthenticationPrincipal FuncionarioDetalhes autor) {
         return servico.mover(id, -1, autor);
     }
 
+    // move a categoria uma posição para baixo
     @PostMapping("/{id}/descer")
     @PreAuthorize("hasAnyRole('ADMIN', 'GERENTE')")
     public List<CategoriaResposta> descer(@PathVariable Long id, @AuthenticationPrincipal FuncionarioDetalhes autor) {
         return servico.mover(id, 1, autor);
     }
 
+    // Exclui uma categoria pelo seu ID.
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @PreAuthorize("hasAnyRole('ADMIN', 'GERENTE')")

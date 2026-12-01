@@ -16,65 +16,82 @@ import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
 
+// Representa os produtos que são cadastrados e exibidos no cardápio.
 @Entity
 @Table(name = "produto")
 public class Produto {
 
+    // ID gerado automaticamente pelo banco.
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    // Todo produto precisa estar vinculado a uma categoria.
     @ManyToOne(optional = false)
     private Categoria categoria;
 
     @Column(nullable = false, length = 100)
     private String nome;
 
+    // Descrição do produto, utilizada para apresentar mais detalhes ao cliente.
     @Column(length = 160)
     private String descricao;
 
+    // Preço de venda do produto.
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal preco;
 
-    // Nome do arquivo da foto na pasta de uploads (null = sem foto)
+    /* Guarda o nome do arquivo da imagem que foi salva na pasta de uploads.
+     Se estiver null, significa que o produto não possui foto. */
     @Column(length = 60)
     private String imagem;
 
+    // Tempo estimado para preparar o produto, em minutos.
     @Column(name = "tempo_preparo_min", nullable = false)
     private int tempoPreparoMin;
 
+    // Define para onde o pedido deve ser enviado, como cozinha ou bar.
     @Enumerated(EnumType.STRING)
     @Column(name = "destino_preparo", nullable = false, length = 15)
     private DestinoPreparo destinoPreparo;
 
-    // Disponível = dá para vender agora. Ativo = faz parte do cardápio (arquivado some para a equipe).
+    // Indica se o produto pode ser vendido no momento.
     @Column(nullable = false)
     private boolean disponivel = true;
 
+    // Controla se o produto ainda faz parte do cardápio.
     @Column(nullable = false)
     private boolean ativo = true;
 
+    // Define se o sistema deve acompanhar a quantidade desse produto em estoque.
     @Column(name = "controla_estoque", nullable = false)
     private boolean controlaEstoque = false;
 
+    /*/ Quantidade que existe atualmente no estoque.
+     Começa em zero caso não seja informado outro valor.*/
     @Column(name = "estoque_atual", nullable = false)
     private int estoqueAtual = 0;
 
+    // Quantidade mínima que deve existir em estoque.
     @Column(name = "estoque_minimo", nullable = false)
     private int estoqueMinimo = 0;
 
+    // Datas de criação e da última alteração do produto.
     @Column(name = "criado_em", nullable = false, updatable = false)
     private Instant criadoEm;
 
     @Column(name = "atualizado_em", nullable = false)
     private Instant atualizadoEm;
 
+    // Ajuda a evitar conflitos caso duas operações alterem o mesmo produto ao mesmo tempo.
     @Version
     private Long version;
 
+    // Construtor utilizado pelo JPA.
     protected Produto() {
     }
 
+    // Recebe os principais dados necessários para cadastrar um produto.
     public Produto(Categoria categoria, String nome, String descricao, BigDecimal preco, int tempoPreparoMin,
                    DestinoPreparo destinoPreparo) {
         this.categoria = categoria;
@@ -85,17 +102,20 @@ public class Produto {
         this.destinoPreparo = destinoPreparo;
     }
 
+    // Executado automaticamente antes de salvar um produto novo.
     @PrePersist
     void antesDeInserir() {
         criadoEm = Instant.now();
         atualizadoEm = criadoEm;
     }
 
+    // Sempre que o produto sofrer alguma atualização, registra a nova data.
     @PreUpdate
     void antesDeAtualizar() {
         atualizadoEm = Instant.now();
     }
 
+    // Getters e setters para consultar e modificar os dados do produto.
     public Long getId() { return id; }
     public Categoria getCategoria() { return categoria; }
     public void setCategoria(Categoria categoria) { this.categoria = categoria; }
