@@ -2,6 +2,7 @@ package br.edu.reston.funcionario;
 
 import br.edu.reston.erro.RegraDeNegocioException;
 
+// Regras de complexidade aplicadas na definição ou troca de senha dos colaboradores
 public final class PoliticaSenha {
 
     public static final int TAMANHO_MINIMO = 10;
@@ -9,6 +10,7 @@ public final class PoliticaSenha {
     private PoliticaSenha() {
     }
 
+    // Exige tamanho mínimo, combinação alfanumérica e ausência do próprio login na senha
     public static void validar(String senha, String login) {
         if (senha == null || senha.length() < TAMANHO_MINIMO) {
             throw new RegraDeNegocioException("A senha precisa ter pelo menos " + TAMANHO_MINIMO + " caracteres.");
