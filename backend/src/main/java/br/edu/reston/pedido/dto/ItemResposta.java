@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 
 import br.edu.reston.pedido.ItemPedido;
 
+// Dados de retorno de um item do pedido com valores calculados, estado de cancelamento e comanda vinculada
 public record ItemResposta(
         Long id,
         Long produtoId,
