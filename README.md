@@ -6,7 +6,7 @@ Sistema web para a gestão de um restaurante: mesas, reservas, comandas, cozinha
 
 O código está sendo enviado em partes, então o projeto ainda não está completo.
 
-- **Backend:** os módulos principais já foram enviados. Enquanto o código é ajustado, a API pode não compilar.
+- **Backend:** os módulos principais já foram enviados, e a API compila e inicia.
 - **Frontend:** por enquanto há a configuração do Angular e as telas em HTML e CSS, em `frontend/src/app/Web`. A aplicação Angular ainda não foi enviada.
 - **Testes e documentação:** as pastas foram criadas, mas ainda estão vazias.
 
