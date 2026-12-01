@@ -5,6 +5,7 @@ import java.time.Instant;
 import br.edu.reston.funcionario.Funcionario;
 import br.edu.reston.funcionario.Perfil;
 
+// Dados públicos e estado de acesso do funcionário retornados pela API
 public record FuncionarioResposta(
         Long id,
         String nome,
