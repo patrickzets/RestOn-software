@@ -4,6 +4,7 @@ import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 
+// Configuração de monitoramento de saldo e ponto de alerta de estoque baixo de um produto
 public record ControleRequest(
         @NotNull(message = "Informe se o produto tem controle de estoque.")
         Boolean controla,
@@ -13,7 +14,7 @@ public record ControleRequest(
         @Max(value = 100000, message = "O estoque mínimo deve ser de no máximo 100.000.")
         Integer minimo,
 
-        // Só vale ao ligar o controle
+        // Só vale ao ligar o controle; se o monitoramento já estava ativo, o saldo atual é mantido
         @Min(value = 0, message = "A quantidade inicial não pode ser negativa.")
         @Max(value = 100000, message = "A quantidade deve ser de no máximo 100.000.")
         Integer quantidadeInicial) {
