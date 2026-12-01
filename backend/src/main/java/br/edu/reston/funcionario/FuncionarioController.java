@@ -23,6 +23,7 @@ import br.edu.reston.funcionario.dto.NovoFuncionarioRequest;
 import br.edu.reston.funcionario.dto.SenhaProvisoriaResposta;
 import jakarta.validation.Valid;
 
+// Endpoints administrativos para gestão de contas, perfis, bloqueios e redefinição de senha
 @RestController
 @RequestMapping("/api/v1/funcionarios")
 @PreAuthorize("hasAnyRole('ADMIN', 'GERENTE')")
@@ -39,6 +40,7 @@ public class FuncionarioController {
         return servico.listar();
     }
 
+    // Cria o colaborador e retorna a senha provisória gerada uma única vez
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public FuncionarioCriadoResposta criar(@Valid @RequestBody NovoFuncionarioRequest dados,
@@ -72,6 +74,7 @@ public class FuncionarioController {
         return servico.ativar(id, autor);
     }
 
+    // Gera nova senha temporária e força a troca no próximo acesso do colaborador
     @PostMapping("/{id}/redefinir-senha")
     public SenhaProvisoriaResposta redefinirSenha(@PathVariable Long id, @AuthenticationPrincipal FuncionarioDetalhes autor) {
         return servico.redefinirSenha(id, autor);
