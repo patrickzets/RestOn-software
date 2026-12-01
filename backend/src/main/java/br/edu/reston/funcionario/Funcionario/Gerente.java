@@ -1,5 +1,6 @@
 package Colaboradores;
 
+// Especialização de Funcionarios para gestão operacional e controle de bônus anual
 public class Gerente extends Funcionarios {
     private double bonusAnual;
 
