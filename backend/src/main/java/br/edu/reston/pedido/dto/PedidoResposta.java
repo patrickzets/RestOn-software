@@ -8,6 +8,7 @@ import br.edu.reston.pedido.ItemPedido;
 import br.edu.reston.pedido.Pedido;
 import br.edu.reston.pedido.StatusPedido;
 
+// Dados completos do pedido para cozinha, bar ou salão, com tempo previsto calculado pelos itens ativos
 public record PedidoResposta(
         Long id,
         Long comandaId,
