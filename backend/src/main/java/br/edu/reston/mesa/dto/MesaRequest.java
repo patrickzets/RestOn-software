@@ -5,6 +5,7 @@ import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
+// Dados de entrada para cadastro e edição de mesas com limites de número e capacidade
 public record MesaRequest(
         @NotNull(message = "Informe o número da mesa.")
         @Min(value = 1, message = "O número da mesa deve ser maior que zero.")
@@ -23,6 +24,7 @@ public record MesaRequest(
         @Size(max = 30, message = "O setor pode ter no máximo 30 letras.")
         String setor) {
 
+    // Normaliza o setor informado ou aplica o ambiente padrão quando omitido
     public String setorOuPadrao() {
         return setor == null || setor.isBlank() ? "Salão" : setor.trim();
     }
