@@ -23,6 +23,7 @@ import br.edu.reston.reserva.dto.ReservaRequest;
 import br.edu.reston.reserva.dto.ReservaResposta;
 import jakarta.validation.Valid;
 
+// Endpoints para agenda, cadastro, cancelamento e registro de chegada de reservas
 @RestController
 @RequestMapping("/api/v1/reservas")
 @PreAuthorize("hasAnyRole('ADMIN', 'GERENTE', 'GARCOM')")
@@ -34,6 +35,7 @@ public class ReservaController {
         this.servico = servico;
     }
 
+    // Lista reservas no intervalo solicitado, ocultando dados sensíveis conforme o perfil
     @GetMapping
     public List<ReservaResposta> listar(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) Instant de,
@@ -60,6 +62,7 @@ public class ReservaController {
         return servico.cancelar(id, autor);
     }
 
+    // Confirma a chegada do cliente e inicia o atendimento na mesa reservada
     @PostMapping("/{id}/chegada")
     public AtendimentoResposta chegada(@PathVariable Long id, @AuthenticationPrincipal FuncionarioDetalhes autor) {
         return servico.registrarChegada(id, autor);
