@@ -1,5 +1,6 @@
 package Colaboradores;
 
+// Especialização de Funcionarios para operadores de frente de caixa
 public class Caixa extends Funcionarios {
     private int numeroTerminal;
 
