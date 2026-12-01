@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 import br.edu.reston.relatorio.Relatorios.Painel;
 import br.edu.reston.relatorio.Relatorios.Vendas;
 
+// Endpoints gerenciais para indicadores operacionais em tempo real e relatórios de faturamento
 @RestController
 @RequestMapping("/api/v1")
 @PreAuthorize("hasAnyRole('ADMIN', 'GERENTE')")
@@ -23,11 +24,13 @@ public class RelatorioController {
         this.servico = servico;
     }
 
+    // Retorna o resumo operacional do momento para o painel da gerência
     @GetMapping("/painel")
     public Painel painel() {
         return servico.painel();
     }
 
+    // Consolida o faturamento e o desempenho de vendas dentro do intervalo de datas informado
     @GetMapping("/relatorios/vendas")
     public Vendas vendas(@RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate de,
                          @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate ate) {
