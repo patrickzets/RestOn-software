@@ -29,6 +29,7 @@ import br.edu.reston.pedido.dto.PedidoResposta;
 import br.edu.reston.tempo.MesasAlteradas;
 import br.edu.reston.tempo.PedidosAlterados;
 
+// Regras de negócio para criação, roteamento de preparo, cancelamento e transferência de itens de pedido
 @Service
 public class PedidoService {
 
@@ -56,7 +57,7 @@ public class PedidoService {
         this.eventos = eventos;
     }
 
-    // Pedidos que ainda precisam da cozinha ou do bar (ou esperam o garçom entregar)
+    // Pedidos que ainda precisam da cozinha ou do bar, ou esperam o garçom entregar
     @Transactional(readOnly = true)
     public List<PedidoResposta> emAndamento(DestinoPreparo destino, Perfil perfil) {
         // O bartender só enxerga o bar, mesmo que peça outro destino
@@ -67,7 +68,7 @@ public class PedidoService {
                 .toList();
     }
 
-    // Um envio com itens de destinos diferentes vira um pedido por destino
+    // Um envio com itens de destinos diferentes vira um pedido por destino, com baixa de estoque e histórico inicial
     @Transactional
     public List<PedidoResposta> criar(Long comandaId, List<ItemRequest> pedidos, FuncionarioDetalhes autor) {
         Comanda comanda = buscarComanda(comandaId);
@@ -108,7 +109,7 @@ public class PedidoService {
         return criados;
     }
 
-    // Cada passo do pedido: Recebido -> Pronto -> Entregue (o Em preparo ainda existe, mas a tela da cozinha não usa)
+    // Avança a etapa do pedido respeitando a sequência permitida e a permissão de cada perfil operacional
     @Transactional
     public PedidoResposta mudarStatus(Long id, StatusPedido novo, FuncionarioDetalhes autor) {
         Pedido pedido = buscar(id);
@@ -138,6 +139,7 @@ public class PedidoService {
         return PedidoResposta.de(pedido);
     }
 
+    // Cancela um item não entregue, estornando o estoque apenas quando ainda não houve preparo
     @Transactional
     public PedidoResposta cancelarItem(Long itemId, String motivo, FuncionarioDetalhes autor) {
         ItemPedido item = buscarItem(itemId);
@@ -152,7 +154,7 @@ public class PedidoService {
         if (pedido.getStatus() == StatusPedido.ENTREGUE) {
             throw new RegraDeNegocioException("Este item já foi entregue e não pode ser cancelado.");
         }
-        // Depois que a cozinha começou, só um gestor decide (o preparo já teve custo)
+        // Depois que a cozinha começou, só um gestor decide porque o preparo já teve custo
         boolean jaEmPreparo = pedido.getStatus() == StatusPedido.EM_PREPARO || pedido.getStatus() == StatusPedido.PRONTO;
         if (jaEmPreparo && autor.getPerfil() == Perfil.GARCOM) {
             throw new AcessoNegadoException("Só o Gerente ou o Administrador cancela um item que já está em preparo ou pronto.");
@@ -177,7 +179,7 @@ public class PedidoService {
         return PedidoResposta.de(pedido);
     }
 
-    // Passa a cobrança do item para outra comanda do mesmo atendimento (por exemplo, para dividir a conta)
+    // Passa a cobrança do item para outra comanda aberta do mesmo atendimento para dividir a conta
     @Transactional
     public ItemResposta transferirItem(Long itemId, Long comandaDestinoId, FuncionarioDetalhes autor) {
         ItemPedido item = buscarItem(itemId);

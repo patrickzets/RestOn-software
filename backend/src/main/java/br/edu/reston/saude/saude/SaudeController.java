@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+// Endpoint público de monitoramento da aplicação e conectividade com o banco de dados
 @RestController
 @RequestMapping("/api/v1/saude")
 public class SaudeController {
@@ -20,8 +21,9 @@ public class SaudeController {
         this.dataSource = dataSource;
     }
 
+    // Verifica a disponibilidade do serviço e retorna HTTP 503 caso o banco não responda
     @GetMapping
-    public ResponseEntity<Map<String, Object>> verificar() {
+    public ResponseEntity> verificar() {
         boolean bancoOk = bancoResponde();
 
         Map<String, Object> corpo = Map.of(
@@ -36,6 +38,7 @@ public class SaudeController {
         return ResponseEntity.status(503).body(corpo);
     }
 
+    // Testa a conexão ativa com o banco respeitando o limite de 2 segundos
     private boolean bancoResponde() {
         try (Connection conexao = dataSource.getConnection()) {
             return conexao.isValid(2);

@@ -16,6 +16,7 @@ import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
 
+// Agendamento de mesa com janela de horário, controle de ciclo de vida e anonimização de dados pessoais
 @Entity
 @Table(name = "reserva")
 public class Reserva {
@@ -58,10 +59,12 @@ public class Reserva {
     @Column(name = "anonimizado_em")
     private Instant anonimizadoEm;
 
+    // Evita conflitos de edição ou confirmação simultânea da mesma reserva
     @Version
     private Long version;
 
     protected Reserva() {
+        // Exigido pelo JPA
     }
 
     public Reserva(Mesa mesa, String nomeCliente, String telefone, int qtdPessoas, Instant inicio, Instant fim, Long criadoPor) {
@@ -85,7 +88,7 @@ public class Reserva {
         atualizadoEm = Instant.now();
     }
 
-    // Nome e telefone saem depois do prazo de guarda (LGPD); a reserva em si continua para os relatórios
+    // Nome e telefone saem depois do prazo de guarda da LGPD; a reserva em si continua para os relatórios
     public void anonimizar() {
         nomeCliente = "Cliente anonimizado";
         telefone = null;

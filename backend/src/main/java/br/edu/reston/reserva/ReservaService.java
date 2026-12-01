@@ -11,10 +11,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 import br.edu.reston.atendimento.AtendimentoService;
 import br.edu.reston.atendimento.dto.AtendimentoResposta;
-import br.edu.reston.caixa.PagamentoRepository;
-import br.edu.reston.caixa.PagamentoService;
 import br.edu.reston.auditoria.AuditoriaService;
 import br.edu.reston.auth.FuncionarioDetalhes;
+import br.edu.reston.caixa.PagamentoRepository;
+import br.edu.reston.caixa.PagamentoService;
 import br.edu.reston.configuracao.ConfiguracaoService;
 import br.edu.reston.erro.ConflitoException;
 import br.edu.reston.erro.NaoEncontradoException;
@@ -27,6 +27,7 @@ import br.edu.reston.reserva.dto.ReservaRequest;
 import br.edu.reston.reserva.dto.ReservaResposta;
 import br.edu.reston.tempo.MesasAlteradas;
 
+// Regras de negócio para agendamento, edição, cancelamento, chegada e privacidade de reservas
 @Service
 public class ReservaService {
 
@@ -60,6 +61,7 @@ public class ReservaService {
                 .toList();
     }
 
+    // Agenda uma nova reserva exigindo telefone e calculando o término conforme a duração configurada
     @Transactional
     public ReservaResposta criar(ReservaRequest dados, FuncionarioDetalhes autor) {
         Mesa mesa = buscarMesa(dados.mesaId());
@@ -77,6 +79,7 @@ public class ReservaService {
         return resposta(reserva, autor);
     }
 
+    // Atualiza mesa, horário ou dados do cliente de uma reserva ativa, mantendo o telefone atual se não reenviado
     @Transactional
     public ReservaResposta atualizar(Long id, ReservaRequest dados, FuncionarioDetalhes autor) {
         Reserva reserva = buscar(id);
@@ -107,7 +110,7 @@ public class ReservaService {
         if (reserva.getStatus() != StatusReserva.ATIVA) {
             throw new RegraDeNegocioException("Só dá para cancelar uma reserva que ainda está ativa.");
         }
-        // O que foi pago antecipado volta para o cliente (estorno simulado)
+        // O que foi pago antecipado volta para o cliente por meio de estorno simulado
         pagamentoService.estornarAntecipadosDaReserva(reserva, autor);
         reserva.setStatus(StatusReserva.CANCELADA);
 
@@ -115,7 +118,7 @@ public class ReservaService {
         return resposta(reserva, autor);
     }
 
-    // O cliente chegou: a reserva vira atendimento na mesa reservada
+    // O cliente chegou dentro da janela permitida e a reserva vira atendimento na mesa reservada
     @Transactional
     public AtendimentoResposta registrarChegada(Long id, FuncionarioDetalhes autor) {
         Reserva reserva = buscar(id);
@@ -152,7 +155,7 @@ public class ReservaService {
         }
     }
 
-    // Se duas pessoas reservarem ao mesmo tempo, o banco recusa a segunda
+    // Se duas pessoas reservarem ao mesmo tempo, o banco recusa a segunda pela restrição de exclusão
     private void salvar(Reserva reserva) {
         try {
             repositorio.saveAndFlush(reserva);

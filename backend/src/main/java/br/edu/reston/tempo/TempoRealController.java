@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
+// Endpoints SSE para atualização em tempo real das filas de preparo e do mapa de mesas
 @RestController
 @RequestMapping("/api/v1/stream")
 public class TempoRealController {
@@ -17,12 +18,14 @@ public class TempoRealController {
         this.servico = servico;
     }
 
+    // Abre o fluxo contínuo de eventos de pedidos para cozinha, bar, salão e caixa
     @GetMapping(path = "/pedidos", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     @PreAuthorize("hasAnyRole('ADMIN', 'GERENTE', 'GARCOM', 'COZINHA', 'BARTENDER', 'CAIXA')")
     public SseEmitter pedidos() {
         return servico.inscrever(TempoRealService.PEDIDOS);
     }
 
+    // Abre o fluxo contínuo de eventos de mesas para o salão, caixa e gerência
     @GetMapping(path = "/mesas", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     @PreAuthorize("hasAnyRole('ADMIN', 'GERENTE', 'GARCOM', 'CAIXA')")
     public SseEmitter mesas() {

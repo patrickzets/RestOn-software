@@ -4,10 +4,11 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
-// Formato das respostas do painel e dos relatórios
+// Modelos de saída consolidados para o painel operacional e os relatórios de vendas
 public final class Relatorios {
 
     private Relatorios() {
+        // Classe utilitária apenas para agrupamento dos records de resposta
     }
 
     public record ProdutoVendido(String produto, String categoria, long quantidade, BigDecimal receita) {
@@ -16,6 +17,7 @@ public final class Relatorios {
     public record VendaPorHora(int hora, BigDecimal total) {
     }
 
+    // Indicadores operacionais e financeiros do dia corrente para o painel da gestão
     public record Painel(
             BigDecimal faturamentoHoje,
             long comandasFechadasHoje,
@@ -25,7 +27,7 @@ public final class Relatorios {
             long mesasAtivas,
             long pedidosEmAndamento,
             long produtosComEstoqueBaixo,
-            String operadorDoCaixa, // nulo quando o caixa está fechado
+            String operadorDoCaixa, // Nulo quando o caixa está fechado
             List<VendaPorHora> vendasPorHora,
             List<ProdutoVendido> maisVendidosHoje) {
     }
@@ -48,6 +50,7 @@ public final class Relatorios {
     public record VendaPorGarcom(String garcom, BigDecimal total, long comandas) {
     }
 
+    // Consolidado analítico de faturamento, pagamentos, produtos e equipe no intervalo consultado
     public record Vendas(
             LocalDate de,
             LocalDate ate,

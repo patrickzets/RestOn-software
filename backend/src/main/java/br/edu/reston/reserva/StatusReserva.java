@@ -2,6 +2,7 @@ package br.edu.reston.reserva;
 
 import java.util.List;
 
+// Estados do ciclo de vida de uma reserva desde o agendamento até o desfecho
 public enum StatusReserva {
     ATIVA,
     CHEGOU,
@@ -9,6 +10,6 @@ public enum StatusReserva {
     CANCELADA,
     NAO_COMPARECEU;
 
-    // Só estas reservas seguram a mesa no horário (as outras já acabaram ou foram canceladas)
+    // Estados em que a reserva ainda ocupa a agenda da mesa; os demais já encerraram ou foram cancelados
     public static final List<StatusReserva> QUE_SEGURAM_A_MESA = List.of(ATIVA, CHEGOU);
 }
