@@ -14,6 +14,7 @@ import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
 
+// Entidade de colaborador com credenciais, perfil de acesso e estado de bloqueio
 @Entity
 @Table(name = "funcionario")
 public class Funcionario {
@@ -38,12 +39,14 @@ public class Funcionario {
     @Column(nullable = false)
     private boolean ativo = true;
 
+    // Bloqueia o login após exceder o limite de tentativas consecutivas com falha
     @Column(nullable = false)
     private boolean bloqueado = false;
 
     @Column(name = "tentativas_falha", nullable = false)
     private int tentativasFalha = 0;
 
+    // Obriga a troca de senha no próximo login quando gerada pelo administrador
     @Column(name = "senha_provisoria", nullable = false)
     private boolean senhaProvisoria = false;
 
@@ -61,7 +64,7 @@ public class Funcionario {
     private Long version;
 
     protected Funcionario() {
-        // exigido pelo JPA
+        // Exigido pelo JPA
     }
 
     public Funcionario(String nome, String login, String senhaHash, Perfil perfil, boolean senhaProvisoria) {
