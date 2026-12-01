@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RestON — Reserva, Gestão e Junção de Mesas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+          --primary: #c84b26;
+          --primary-hover: #b03e1c;
+          --primary-light: #fdf3f0;
+          --primary-border: #f3c6b8;
+          --bg-app: #f7f7f6;
+          --bg-white: #ffffff;
+          --text-main: #18181b;
+          --text-muted: #71717a;
+          --border: #e4e4e7;
+          --free-bg: #ecfdf5;
+          --free-text: #059669;
+          --occupied-bg: #f4f4f5;
+          --occupied-text: #71717a;
+        }
+
+        * {
+          box-sizing: border-box;
+          margin: 0;
+          padding: 0;
+        }
+
+        body {
+          font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+          background-color: var(--bg-app);
+          color: var(--text-main);
+          line-height: 1.5;
+        }
+
+        .app-container {
+          display: flex;
+          min-height: 100vh;
+        }
+
+
+        .nav-sidebar {
+          width: 250px;
+          background-color: var(--bg-app);
+          border-right: 1px solid var(--border);
+          padding: 24px 16px;
+          display: flex;
+          flex-direction: column;
+          flex-shrink: 0;
+        }
+
+        .brand {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          padding: 0 10px 28px 10px;
+        }
+
+        .brand-logo {
+          width: 34px;
+          height: 34px;
+          background-color: var(--primary);
+          border-radius: 9px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .brand-toggle-icon {
+          width: 20px;
+          height: 12px;
+          border: 2px solid #ffffff;
+          border-radius: 999px;
+          position: relative;
+          display: flex;
+          align-items: center;
+          padding: 0 2px;
+        }
+
+        .brand-toggle-icon::before {
+          content: "";
+          width: 6px;
+          height: 6px;
+          background-color: #ffffff;
+          border-radius: 50%;
+        }
+
+        .brand-name {
+          font-size: 1.25rem;
+          font-weight: 700;
+          color: #111827;
+          letter-spacing: -0.02em;
+        }
+
+        .nav-group {
+          margin-bottom: 22px;
+        }
+
+        .nav-group-title {
+          display: block;
+          font-size: 0.78rem;
+          font-weight: 500;
+          color: var(--text-muted);
+          padding: 0 12px;
+          margin-bottom: 8px;
+        }
+
+        .nav-list {
+          list-style: none;
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+        }
+
+        .nav-item {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          padding: 10px 14px;
+          border-radius: 10px;
+          text-decoration: none;
+          color: #27272a;
+          font-size: 0.92rem;
+          font-weight: 500;
+          transition: all 0.15s ease;
+        }
+
+        .nav-item svg {
+          width: 18px;
+          height: 18px;
+          stroke: #52525b;
+          stroke-width: 1.75;
+          fill: none;
+          flex-shrink: 0;
+        }
+
+        .nav-item:hover {
+          background-color: rgba(0, 0, 0, 0.04);
+        }
+
+        .nav-item.active {
+          background-color: var(--bg-white);
+          color: #09090b;
+          font-weight: 600;
+          border: 1px solid var(--border);
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+
+        .nav-item.active svg {
+          stroke: #09090b;
+        }
+
+
+        .floor-area {
+          flex: 1;
+          background-color: var(--bg-white);
+          padding: 32px 40px;
+          overflow-y: auto;
+        }
+
+        .floor-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+          flex-wrap: wrap;
+          gap: 16px;
+          margin-bottom: 24px;
+        }
+
+        .floor-header h2 {
+          font-size: 1.5rem;
+          font-weight: 700;
+          letter-spacing: -0.02em;
+          margin-bottom: 4px;
+        }
+
+        .floor-header p {
+          color: var(--text-muted);
+          font-size: 0.9rem;
+        }
+
+        .header-actions {
+          display: flex;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 12px;
+        }
+
+        .legend {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          font-size: 0.85rem;
+          color: #3f3f46;
+          margin-right: 8px;
+        }
+
+        .legend-item {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+        }
+
+        .dot {
+          width: 9px;
+          height: 9px;
+          border-radius: 50%;
+          display: inline-block;
+        }
+
+        .dot.free { background-color: #10b981; }
+        .dot.selected { background-color: var(--primary); }
+        .dot.occupied { background-color: #a1a1aa; }
+
+        .btn-merge-header,
+        .btn-add-header,
+        .btn-reserve-header {
+          padding: 9px 16px;
+          border-radius: 8px;
+          font-size: 0.875rem;
+          font-weight: 600;
+          text-decoration: none;
+          cursor: pointer;
+          transition: all 0.15s ease;
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+        }
+
+        .btn-merge-header {
+          background-color: var(--bg-white);
+          color: var(--primary);
+          border: 1px solid var(--primary-border);
+        }
+
+        .btn-merge-header:hover {
+          background-color: var(--primary-light);
+        }
+
+        .btn-reserve-header {
+          background-color: var(--primary);
+          color: #ffffff;
+          border: 1px solid var(--primary);
+        }
+
+        .btn-reserve-header:hover {
+          background-color: var(--primary-hover);
+        }
+
+        .btn-add-header {
+          background-color: #18181b;
+          color: #ffffff;
+          border: 1px solid #18181b;
+        }
+
+        .btn-add-header:hover {
+          background-color: #27272a;
+        }
+
+
+        .merge-banner {
+          background-color: var(--primary-light);
+          border: 1px solid var(--primary-border);
+          border-radius: 12px;
+          padding: 16px 20px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 12px;
+          margin-bottom: 24px;
+        }
+
+        .merge-banner-info {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 6px;
+        }
+
+        .merge-pill {
+          background-color: var(--primary);
+          color: #ffffff;
+          font-size: 0.75rem;
+          font-weight: 600;
+          padding: 3px 10px;
+          border-radius: 999px;
+        }
+
+        .merge-banner-info p {
+          font-size: 0.9rem;
+          color: #27272a;
+        }
+
+        .merge-banner-link {
+          color: var(--primary);
+          font-size: 0.875rem;
+          font-weight: 600;
+          text-decoration: none;
+        }
+
+        .merge-banner-link:hover {
+          text-decoration: underline;
+        }
+
+
+        .zone-tabs {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+          margin-bottom: 24px;
+        }
+
+        .zone-tabs input[type="radio"] {
+          display: none;
+        }
+
+        .zone-tabs label {
+          padding: 8px 16px;
+          border-radius: 8px;
+          border: 1px solid var(--border);
+          background-color: var(--bg-white);
+          font-size: 0.875rem;
+          font-weight: 500;
+          color: #3f3f46;
+          cursor: pointer;
+          transition: all 0.15s ease;
+        }
+
+        .zone-tabs label:hover {
+          background-color: #f4f4f5;
+        }
+
+        .zone-tabs input[type="radio"]:checked + label {
+          background-color: var(--primary);
+          color: #ffffff;
+          border-color: var(--primary);
+          font-weight: 600;
+        }
+
+
+        .tables-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+          gap: 18px;
+        }
+
+        .table-card {
+          position: relative;
+          background-color: var(--bg-white);
+          border: 1.5px solid var(--border);
+          border-radius: 16px;
+          padding: 24px 16px;
+          transition: all 0.15s ease;
+          display: flex;
+          flex-direction: column;
+        }
+
+        .table-card.free:hover {
+          border-color: #d4d4d8;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .table-card:has(input[type="checkbox"]:checked) {
+          border-color: var(--primary);
+          background-color: #fffbfa;
+        }
+
+        .btn-delete-table {
+          position: absolute;
+          top: 12px;
+          right: 12px;
+          width: 24px;
+          height: 24px;
+          border-radius: 50%;
+          border: 1px solid var(--border);
+          background-color: var(--bg-white);
+          color: var(--text-muted);
+          font-size: 14px;
+          line-height: 1;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          z-index: 2;
+        }
+
+        .btn-delete-table:hover {
+          background-color: #fee2e2;
+          color: #dc2626;
+          border-color: #fecaca;
+        }
+
+        .table-select-area {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+          cursor: pointer;
+          width: 100%;
+        }
+
+        .table-card.occupied .table-select-area {
+          cursor: not-allowed;
+        }
+
+        .table-select-area input[type="checkbox"] {
+          position: absolute;
+          opacity: 0;
+          pointer-events: none;
+        }
+
+        .check-indicator {
+          position: absolute;
+          top: 12px;
+          left: 12px;
+          width: 22px;
+          height: 22px;
+          border-radius: 6px;
+          border: 1.5px solid #d4d4d8;
+          background-color: var(--bg-white);
+          color: transparent;
+          font-size: 13px;
+          font-weight: 700;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: all 0.15s ease;
+        }
+
+        .table-select-area input[type="checkbox"]:checked + .check-indicator {
+          background-color: var(--primary);
+          border-color: var(--primary);
+          color: #ffffff;
+        }
+
+
+        .table-shape {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-weight: 700;
+          font-size: 0.95rem;
+          margin: 12px 0 16px 0;
+          transition: all 0.15s ease;
+        }
+
+        .table-shape.round {
+          width: 64px;
+          height: 64px;
+          border-radius: 50%;
+        }
+
+        .table-shape.square {
+          width: 64px;
+          height: 64px;
+          border-radius: 14px;
+        }
+
+        .table-shape.rect {
+          width: 88px;
+          height: 54px;
+          border-radius: 12px;
+        }
+
+        .table-card.free .table-shape {
+          background-color: var(--primary-light);
+          border: 1.5px solid var(--primary-border);
+          color: var(--primary);
+        }
+
+        .table-card:has(input[type="checkbox"]:checked) .table-shape {
+          background-color: var(--primary);
+          border-color: var(--primary);
+          color: #ffffff;
+        }
+
+        .table-card.occupied .table-shape {
+          background-color: #f4f4f5;
+          border: 1.5px solid #e4e4e7;
+          color: #a1a1aa;
+        }
+
+        .table-info {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 4px;
+        }
+
+        .table-info strong {
+          font-size: 0.95rem;
+          font-weight: 700;
+          color: var(--text-main);
+        }
+
+        .table-info span {
+          font-size: 0.8rem;
+          color: var(--text-muted);
+        }
+
+        .badge {
+          font-style: normal;
+          font-size: 0.72rem;
+          font-weight: 600;
+          padding: 3px 10px;
+          border-radius: 999px;
+          margin-top: 6px;
+        }
+
+        .badge-free {
+          background-color: var(--free-bg);
+          color: var(--free-text);
+        }
+
+        .badge-merged {
+          display: none;
+          background-color: var(--primary);
+          color: #ffffff;
+        }
+
+        .badge.occupied {
+          background-color: var(--occupied-bg);
+          color: var(--occupied-text);
+        }
+
+        .table-card:has(input[type="checkbox"]:checked) .badge-free {
+          display: none;
+        }
+
+        .table-card:has(input[type="checkbox"]:checked) .badge-merged {
+          display: inline-block;
+        }
+
+        add-card {
+          border: 1.5px dashed #d4d4d8;
+          text-decoration: none;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+          min-height: 205px;
+        }
+
+        .add-card:hover {
+          border-color: var(--primary);
+          background-color: var(--primary-light);
+        }
+
+        .add-icon {
+          width: 44px;
+          height: 44px;
+          border-radius: 50%;
+          background-color: var(--primary-light);
+          color: var(--primary);
+          font-size: 1.4rem;
+          font-weight: 600;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin-bottom: 12px;
+        }
+
+
+        .modal-overlay {
+          position: fixed;
+          inset: 0;
+          background-color: rgba(0, 0, 0, 0.45);
+          display: none;
+          align-items: center;
+          justify-content: center;
+          padding: 20px;
+          z-index: 50;
+        }
+
+        .modal-overlay:target {
+          display: flex;
+        }
+
+        .modal-box {
+          background-color: var(--bg-white);
+          border-radius: 16px;
+          width: 100%;
+          max-width: 460px;
+          padding: 24px;
+          box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+        }
+
+        .modal-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 16px;
+        }
+
+        .modal-header h3 {
+          font-size: 1.15rem;
+          font-weight: 700;
+        }
+
+        .modal-close {
+          text-decoration: none;
+          color: var(--text-muted);
+          font-size: 1.5rem;
+          line-height: 1;
+        }
+
+        .modal-desc {
+          font-size: 0.875rem;
+          color: var(--text-muted);
+          margin-bottom: 16px;
+        }
+
+        .merge-checklist {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          margin-bottom: 18px;
+        }
+
+        .merge-option {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 10px 12px;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          font-size: 0.875rem;
+          cursor: pointer;
+        }
+
+        .merge-option input[type="checkbox"] {
+          accent-color: var(--primary);
+          width: 16px;
+          height: 16px;
+        }
+
+        .field-row {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
+        }
+
+        .field-modal {
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+          margin-bottom: 14px;
+        }
+
+        .field-modal label {
+          font-size: 0.82rem;
+          font-weight: 600;
+          color: #3f3f46;
+        }
+
+        .field-modal input,
+        .field-modal select {
+          padding: 10px 12px;
+          border: 1px solid var(--border);
+          border-radius: 8px;
+          font-family: inherit;
+          font-size: 0.9rem;
+        }
+
+        .checkbox-field {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          font-size: 0.85rem;
+          margin-bottom: 10px;
+          cursor: pointer;
+        }
+
+        .checkbox-field input {
+          accent-color: var(--primary);
+        }
+
+        .modal-actions {
+          display: flex;
+          justify-content: flex-end;
+          gap: 10px;
+          margin-top: 20px;
+        }
+
+        .btn-cancel {
+          padding: 9px 16px;
+          border-radius: 8px;
+          border: 1px solid var(--border);
+          text-decoration: none;
+          color: #3f3f46;
+          font-size: 0.875rem;
+          font-weight: 600;
+        }
+
+        .btn-save-table {
+          padding: 9px 18px;
+          border-radius: 8px;
+          border: none;
+          background-color: var(--primary);
+          color: #ffffff;
+          font-size: 0.875rem;
+          font-weight: 600;
+          cursor: pointer;
+        }
+
+        .btn-save-table:hover {
+          background-color: var(--primary-hover);
+        }
+
+        @media (max-width: 860px) {
+          .app-container {
+            flex-direction: column;
+          }
+          .nav-sidebar {
+            width: 100%;
+            border-right: none;
+            border-bottom: 1px solid var(--border);
+          }
+          .floor-area {
+            padding: 24px 20px;
+          }
+        }
+    </style>
+</head>
+<body>
+<main class="app-container">
+
+
+    <aside class="nav-sidebar">
+        <header class="brand">
+            <div class="brand-logo" aria-hidden="true">
+                <span class="brand-toggle-icon"></span>
+            </div>
+            <span class="brand-name">RestON</span>
+        </header>
+
+        <nav aria-label="Menu principal">
+            <div class="nav-group">
+                <span class="nav-group-title">Operação</span>
+                <ul class="nav-list">
+                    <li>
+                        <a href="#" class="nav-item">
+                            <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+                            <span>Visão geral</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-item active">
+                            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                            <span>Mesas</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#modal-reservar-mesa" class="nav-item">
+                            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            <span>Reservas</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-item">
+                            <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="12" x2="15" y2="12"/></svg>
+                            <span>Comandas</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-item">
+                            <svg viewBox="0 0 24 24"><path d="M6 15v3a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-3"/><path d="M6 15a4 4 0 0 1-1.5-7.7A5 5 0 0 1 12 4a5 5 0 0 1 7.5 3.3A4 4 0 0 1 18 15"/></svg>
+                            <span>Cozinha</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="nav-group">
+                <span class="nav-group-title">Financeiro</span>
+                <ul class="nav-list">
+                    <li>
+                        <a href="#" class="nav-item">
+                            <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 12h4"/><circle cx="16" cy="12" r="1"/></svg>
+                            <span>Caixa</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-item">
+                            <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="3" y1="20" x2="21" y2="20"/></svg>
+                            <span>Relatórios</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="nav-group">
+                <span class="nav-group-title">Gestão</span>
+                <ul class="nav-list">
+                    <li>
+                        <a href="#" class="nav-item">
+                            <svg viewBox="0 0 24 24"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2V4z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8V4z"/></svg>
+                            <span>Cardápio</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-item">
+                            <svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                            <span>Estoque</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-item">
+                            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            <span>Equipe</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-item">
+                            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span>Auditoria</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </aside>
+
+
+    <section class="floor-area">
+        <div class="floor-header">
+            <div>
+                <h2>Mapa do Salão</h2>
+                <p>Clique em múltiplas mesas livres para juntar, adicione novas ou exclua mesas</p>
+            </div>
+
+            <div class="header-actions">
+                <div class="legend">
+                    <span class="legend-item"><i class="dot free"></i> Livre</span>
+                    <span class="legend-item"><i class="dot selected"></i> Selecionada / Unida</span>
+                    <span class="legend-item"><i class="dot occupied"></i> Ocupada</span>
+                </div>
+
+                <a href="#modal-reservar-mesa" class="btn-reserve-header">Reservar Selecionadas</a>
+                <a href="#modal-juntar-mesas" class="btn-merge-header">⇄ Juntar Mesas</a>
+                <a href="#modal-nova-mesa" class="btn-add-header">+ Adicionar Mesa</a>
+            </div>
+        </div>
+
+        <div class="merge-banner">
+            <div class="merge-banner-info">
+                <span class="merge-pill">Modo Multi-Seleção Ativo</span>
+                <p><strong>Mesas marcadas para junção:</strong> M02 (4 lug.) + M04 (2 lug.) = <strong>6 lugares totais</strong></p>
+            </div>
+            <a href="#modal-juntar-mesas" class="merge-banner-link">Configurar junção →</a>
+        </div>
+
+        <div class="zone-tabs">
+            <input type="radio" name="zone" id="zone-all" checked />
+            <label for="zone-all">Todos os ambientes</label>
+
+            <input type="radio" name="zone" id="zone-salao" />
+            <label for="zone-salao">Salão Principal</label>
+
+            <input type="radio" name="zone" id="zone-varanda" />
+            <label for="zone-varanda">Varanda</label>
+
+            <input type="radio" name="zone" id="zone-vip" />
+            <label for="zone-vip">Área VIP</label>
+        </div>
+
+        <div class="tables-grid">
+            <div class="table-card free">
+                <button type="button" class="btn-delete-table" title="Excluir Mesa 01" aria-label="Excluir Mesa 01">×</button>
+                <label class="table-select-area">
+                    <input type="checkbox" name="mesas_selecionadas[]" value="M01" />
+                    <span class="check-indicator" aria-hidden="true">✓</span>
+                    <div class="table-shape round">
+                        <span class="table-num">M01</span>
+                    </div>
+                    <div class="table-info">
+                        <strong>Mesa 01</strong>
+                        <span>2 lugares • Varanda</span>
+                        <em class="badge badge-free">Livre</em>
+                        <em class="badge badge-merged">Selecionada / Unida</em>
+                    </div>
+                </label>
+            </div>
+
+            <div class="table-card free">
+                <button type="button" class="btn-delete-table" title="Excluir Mesa 02" aria-label="Excluir Mesa 02">×</button>
+                <label class="table-select-area">
+                    <input type="checkbox" name="mesas_selecionadas[]" value="M02" checked />
+                    <span class="check-indicator" aria-hidden="true">✓</span>
+                    <div class="table-shape square">
+                        <span class="table-num">M02</span>
+                    </div>
+                    <div class="table-info">
+                        <strong>Mesa 02</strong>
+                        <span>4 lugares • Salão</span>
+                        <em class="badge badge-free">Livre</em>
+                        <em class="badge badge-merged">Selecionada / Unida</em>
+                    </div>
+                </label>
+            </div>
+
+            <div class="table-card occupied">
+                <button type="button" class="btn-delete-table" title="Excluir Mesa 03" aria-label="Excluir Mesa 03">×</button>
+                <div class="table-select-area">
+                    <div class="table-shape square">
+                        <span class="table-num">M03</span>
+                    </div>
+                    <div class="table-info">
+                        <strong>Mesa 03</strong>
+                        <span>4 lugares • Salão</span>
+                        <em class="badge occupied">Ocupada</em>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-card free">
+                <button type="button" class="btn-delete-table" title="Excluir Mesa 04" aria-label="Excluir Mesa 04">×</button>
+                <label class="table-select-area">
+                    <input type="checkbox" name="mesas_selecionadas[]" value="M04" checked />
+                    <span class="check-indicator" aria-hidden="true">✓</span>
+                    <div class="table-shape round">
+                        <span class="table-num">M04</span>
+                    </div>
+                    <div class="table-info">
+                        <strong>Mesa 04</strong>
+                        <span>2 lugares • Salão</span>
+                        <em class="badge badge-free">Livre</em>
+                        <em class="badge badge-merged">Selecionada / Unida</em>
+                    </div>
+                </label>
+            </div>
+
+            <div class="table-card free">
+                <button type="button" class="btn-delete-table" title="Excluir Mesa 05" aria-label="Excluir Mesa 05">×</button>
+                <label class="table-select-area">
+                    <input type="checkbox" name="mesas_selecionadas[]" value="M05" />
+                    <span class="check-indicator" aria-hidden="true">✓</span>
+                    <div class="table-shape rect">
+                        <span class="table-num">M05</span>
+                    </div>
+                    <div class="table-info">
+                        <strong>Mesa 05</strong>
+                        <span>6 lugares • Salão</span>
+                        <em class="badge badge-free">Livre</em>
+                        <em class="badge badge-merged">Selecionada / Unida</em>
+                    </div>
+                </label>
+            </div>
+
+            <a href="#modal-nova-mesa" class="table-card add-card" title="Cadastrar nova mesa no salão">
+                <div class="add-icon">+</div>
+                <div class="table-info">
+                    <strong>Adicionar Mesa</strong>
+                    <span>Clique para criar nova mesa</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <div id="modal-reservar-mesa" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Reservar Mesa</h3>
+                <a href="#" class="modal-close" aria-label="Fechar modal">×</a>
+            </div>
+
+            <form action="#" method="post">
+                <p class="modal-desc">Confirme os dados do cliente para reservar as mesas selecionadas no mapa.</p>
+
+                <div class="field-modal">
+                    <label for="nome">Nome do cliente</label>
+                    <input type="text" id="nome" name="nome" placeholder="Ex: Mariana Silva" required />
+                </div>
+
+                <div class="field-row">
+                    <div class="field-modal">
+                        <label for="data">Data</label>
+                        <input type="date" id="data" name="data" required />
+                    </div>
+
+                    <div class="field-modal">
+                        <label for="horario">Horário</label>
+                        <select id="horario" name="horario">
+                            <option value="19:00">19:00</option>
+                            <option value="20:00" selected>20:00</option>
+                            <option value="21:00">21:00</option>
+                            <option value="22:00">22:00</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field-row">
+                    <div class="field-modal">
+                        <label for="pessoas">Convidados</label>
+                        <select id="pessoas" name="pessoas">
+                            <option value="2">2 pessoas</option>
+                            <option value="4">4 pessoas</option>
+                            <option value="6" selected>6 pessoas</option>
+                            <option value="8">8 pessoas</option>
+                            <option value="10">10+ pessoas</option>
+                        </select>
+                    </div>
+
+                    <div class="field-modal">
+                        <label for="mesa-escolhida">Mesas unidas / sel.</label>
+                        <input type="text" id="mesa-escolhida" name="mesa" value="M02 + M04 (6 lug.)" readonly />
+                    </div>
+                </div>
+
+                <div class="field-modal">
+                    <label for="telefone">Telefone / WhatsApp</label>
+                    <input type="tel" id="telefone" name="telefone" placeholder="(11) 99999-9999" required />
+                </div>
+
+                <label class="checkbox-field">
+                    <input type="checkbox" name="juntar_mesas" checked />
+                    <span>Agrupar fisicamente as mesas selecionadas</span>
+                </label>
+
+                <label class="checkbox-field">
+                    <input type="checkbox" name="confirmacao_sms" checked />
+                    <span>Enviar comprovante via WhatsApp</span>
+                </label>
+
+                <div class="modal-actions">
+                    <a href="#" class="btn-cancel">Cancelar</a>
+                    <button type="submit" class="btn-save-table">Confirmar Reserva</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-juntar-mesas" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Juntar Mesas do Salão</h3>
+                <a href="#" class="modal-close" aria-label="Fechar modal">×</a>
+            </div>
+
+            <form class="modal-form" action="#" method="post">
+                <p class="modal-desc">Escolha quais mesas livres deseja unir para atender grupos maiores:</p>
+
+                <div class="merge-checklist">
+                    <label class="merge-option">
+                        <input type="checkbox" name="unir[]" value="M01" />
+                        <span><strong>Mesa 01</strong> — 2 lugares (Varanda)</span>
+                    </label>
+
+                    <label class="merge-option">
+                        <input type="checkbox" name="unir[]" value="M02" checked />
+                        <span><strong>Mesa 02</strong> — 4 lugares (Salão Principal)</span>
+                    </label>
+
+                    <label class="merge-option">
+                        <input type="checkbox" name="unir[]" value="M04" checked />
+                        <span><strong>Mesa 04</strong> — 2 lugares (Salão Principal)</span>
+                    </label>
+
+                    <label class="merge-option">
+                        <input type="checkbox" name="unir[]" value="M05" />
+                        <span><strong>Mesa 05</strong> — 6 lugares (Salão Principal)</span>
+                    </label>
+                </div>
+
+                <div class="field-modal">
+                    <label for="nome-grupo">Identificação do conjunto (opcional)</label>
+                    <input type="text" id="nome-grupo" name="nome_grupo" value="Conjunto M02 + M04 (6 lugares)" />
+                </div>
+
+                <div class="modal-actions">
+                    <a href="#" class="btn-cancel">Cancelar</a>
+                    <button type="submit" class="btn-save-table">Confirmar Junção</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-nova-mesa" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Nova Mesa no Salão</h3>
+                <a href="#" class="modal-close" aria-label="Fechar modal">×</a>
+            </div>
+
+            <form class="modal-form" action="#" method="post">
+                <div class="field-row">
+                    <div class="field-modal">
+                        <label for="novo-codigo">Código / Número</label>
+                        <input type="text" id="novo-codigo" name="codigo" placeholder="Ex: M06" required />
+                    </div>
+
+                    <div class="field-modal">
+                        <label for="nova-capacidade">Capacidade</label>
+                        <select id="nova-capacidade" name="capacidade">
+                            <option value="2">2 lugares</option>
+                            <option value="4" selected>4 lugares</option>
+                            <option value="6">6 lugares</option>
+                            <option value="8">8 lugares</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field-row">
+                    <div class="field-modal">
+                        <label for="novo-ambiente">Ambiente</label>
+                        <select id="novo-ambiente" name="ambiente">
+                            <option value="salao">Salão Principal</option>
+                            <option value="varanda">Varanda</option>
+                            <option value="vip">Área VIP</option>
+                        </select>
+                    </div>
+
+                    <div class="field-modal">
+                        <label for="novo-formato">Formato</label>
+                        <select id="novo-formato" name="formato">
+                            <option value="round">Redonda</option>
+                            <option value="square" selected>Quadrada</option>
+                            <option value="rect">Retangular</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <a href="#" class="btn-cancel">Cancelar</a>
+                    <button type="submit" class="btn-save-table">Salvar Mesa</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RestON — Equipe e Cadastro de Funcionários</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #c84b26;
+      --primary-hover: #b03e1c;
+      --primary-light: #fdf3f0;
+      --primary-border: #f3c6b8;
+      --bg-app: #f7f7f6;
+      --bg-white: #ffffff;
+      --text-main: #18181b;
+      --text-muted: #71717a;
+      --border: #e4e4e7;
+      --free-bg: #ecfdf5;
+      --free-text: #059669;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .nav-sidebar {
+      width: 260px;
+      background-color: var(--bg-app);
+      border-right: 1px solid var(--border);
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 10px 28px 10px;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      background-color: var(--primary);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-toggle-icon {
+      width: 20px;
+      height: 12px;
+      border: 2px solid #ffffff;
+      border-radius: 999px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 0 2px;
+    }
+
+    .brand-toggle-icon::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      background-color: #ffffff;
+      border-radius: 50%;
+    }
+
+    .brand-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #111827;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-group {
+      margin-bottom: 24px;
+    }
+
+    .nav-group-title {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      padding: 0 12px;
+      margin-bottom: 8px;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      color: #27272a;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-item svg {
+      width: 18px;
+      height: 18px;
+      stroke: #52525b;
+      stroke-width: 1.75;
+      fill: none;
+      flex-shrink: 0;
+    }
+
+    .nav-item:hover {
+      background-color: rgba(0, 0, 0, 0.04);
+      color: #09090b;
+    }
+
+    .nav-item.active {
+      background-color: var(--bg-white);
+      color: #09090b;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    .nav-item.active svg {
+      stroke: var(--primary);
+    }
+
+    .team-area {
+      flex: 1;
+      background-color: var(--bg-white);
+      padding: 32px 40px;
+      overflow-y: auto;
+    }
+
+    .team-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .team-header h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .team-header p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--bg-white);
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: #3f3f46;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot.active { background-color: #10b981; }
+    .dot.inactive { background-color: #a1a1aa; }
+
+    .btn-perm-header,
+    .btn-add-funcionario {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-perm-header {
+      background-color: var(--bg-white);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .btn-perm-header:hover {
+      background-color: var(--primary-light);
+    }
+
+    .btn-add-funcionario {
+      background-color: var(--primary);
+      color: #ffffff;
+      border: 1px solid var(--primary);
+    }
+
+    .btn-add-funcionario:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .zone-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .zone-tabs input[type="radio"] {
+      display: none;
+    }
+
+    .zone-tabs label {
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--bg-white);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #3f3f46;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .zone-tabs label:hover {
+      background-color: #f4f4f5;
+    }
+
+    .zone-tabs input[type="radio"]:checked + label {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .search-box input {
+      height: 38px;
+      width: 240px;
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 0.875rem;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .employees-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 18px;
+    }
+
+    .employee-card {
+      background: var(--bg-white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      box-shadow: 0 4px 14px rgba(30, 30, 30, 0.03);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .employee-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: 0 10px 24px rgba(217, 78, 36, 0.1);
+    }
+
+    .employee-card.inactive {
+      background: #fafafa;
+      opacity: 0.8;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      background: var(--primary-light);
+      border: 1.5px solid var(--primary-border);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar.avatar-orange {
+      background: var(--primary);
+      border-color: var(--primary-hover);
+      color: #ffffff;
+    }
+
+    .avatar.avatar-muted {
+      background: #e5e7eb;
+      border-color: #d1d5db;
+      color: #6b7280;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-icon {
+      width: 27px;
+      height: 27px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-white);
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-icon:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .btn-icon.danger:hover {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: #dc2626;
+    }
+
+    .employee-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .name-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .name-row strong {
+      font-size: 0.96rem;
+      color: var(--text-main);
+    }
+
+    .role-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .status-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .status-badge.active {
+      background: var(--free-bg);
+      color: var(--free-text);
+    }
+
+    .status-badge.inactive {
+      background: #f3f4f6;
+      color: #6b7280;
+    }
+
+    .employee-meta {
+      list-style: none;
+      border-top: 1px solid var(--border);
+      padding-top: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .employee-meta li {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .employee-meta strong {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 17, 17, 0.45);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-overlay:target {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-white);
+      width: 100%;
+      max-width: 460px;
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--border);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #f5f5f5;
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 1.2rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover { background: #e5e5e5; }
+
+    .modal-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 16px;
+    }
+
+    .modal-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field-modal {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-modal label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .field-modal input,
+    .field-modal select {
+      height: 40px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      color: var(--text-main);
+      background: var(--bg-app);
+      outline: none;
+    }
+
+    .field-modal input:focus,
+    .field-modal select:focus {
+      border-color: var(--primary);
+    }
+
+    .checkbox-field {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .checkbox-field input[type="checkbox"] {
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+    }
+
+    .perm-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .perm-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.83rem;
+      padding: 6px 8px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .perm-item:hover { background: var(--primary-light); }
+
+    .perm-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .btn-cancel {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .btn-save {
+      height: 40px;
+      padding: 0 18px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background-color: var(--primary);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-save:hover { background-color: var(--primary-hover); }
+
+    @media (max-width: 860px) {
+      .app-container {
+        flex-direction: column;
+      }
+
+      .nav-sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .team-area {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+<main class="app-container">
+
+  <aside class="nav-sidebar">
+    <header class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <span class="brand-toggle-icon"></span>
+      </div>
+      <span class="brand-name">RestON</span>
+    </header>
+
+    <nav aria-label="Menu principal">
+      <div class="nav-group">
+        <span class="nav-group-title">Operação</span>
+        <ul class="nav-list">
+          <li>
+            <a href="#" class="nav-item">
+              <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+              <span>Visão geral</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              <span>Mesas</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span>Reservas</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item">
+              <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="12" x2="15" y2="12"/></svg>
+              <span>Comandas</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item">
+              <svg viewBox="0 0 24 24"><path d="M6 15v3a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-3"/><path d="M6 15a4 4 0 0 1-1.5-7.7A5 5 0 0 1 12 4a5 5 0 0 1 7.5 3.3A4 4 0 0 1 18 15"/></svg>
+              <span>Cozinha</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="nav-group">
+        <span class="nav-group-title">Financeiro</span>
+        <ul class="nav-list">
+          <li>
+            <a href="#" class="nav-item">
+              <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 12h4"/><circle cx="16" cy="12" r="1"/></svg>
+              <span>Caixa</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item">
+              <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="3" y1="20" x2="21" y2="20"/></svg>
+              <span>Relatórios</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="nav-group">
+        <span class="nav-group-title">Gestão</span>
+        <ul class="nav-list">
+          <li>
+            <a href="#" class="nav-item">
+              <svg viewBox="0 0 24 24"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2V4z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8V4z"/></svg>
+              <span>Cardápio</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item">
+              <svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+              <span>Estoque</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item active">
+              <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span>Equipe</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Auditoria</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </aside>
+
+  <section class="team-area">
+    <div class="team-header">
+      <div>
+        <h2>Equipe Cadastrada</h2>
+        <p>Gerencie colaboradores ativos, cargos, turnos e permissões de acesso ao RestON</p>
+      </div>
+
+      <div class="header-actions">
+        <div class="legend">
+          <span class="legend-item"><i class="dot active"></i> Ativo (4)</span>
+          <span class="legend-item"><i class="dot inactive"></i> Inativo (1)</span>
+        </div>
+
+        <a href="#modal-novo-funcionario" class="btn-add-funcionario">+ Novo Funcionário</a>
+        <a href="#modal-permissoes" class="btn-perm-header">⚙ Permissões</a>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="zone-tabs">
+        <input type="radio" name="role-filter" id="role-all" checked />
+        <label for="role-all">Todos (5)</label>
+
+        <input type="radio" name="role-filter" id="role-gerencia" />
+        <label for="role-gerencia">Gerência</label>
+
+        <input type="radio" name="role-filter" id="role-salao" />
+        <label for="role-salao">Salão / Garçons</label>
+
+        <input type="radio" name="role-filter" id="role-cozinha" />
+        <label for="role-cozinha">Cozinha & Caixa</label>
+      </div>
+
+      <div class="search-box">
+        <input type="search" placeholder="Buscar por nome ou login..." aria-label="Buscar funcionário" />
+      </div>
+    </div>
+
+    <div class="employees-grid">
+      <article class="employee-card active">
+        <div class="card-top">
+          <div class="avatar avatar-orange">CM</div>
+          <div class="card-actions">
+            <a href="#modal-editar-funcionario" class="btn-icon" title="Editar colaborador">✎</a>
+            <button type="button" class="btn-icon danger" title="Excluir colaborador">×</button>
+          </div>
+        </div>
+
+        <div class="employee-info">
+          <div class="name-row">
+            <strong>Camila Mendes</strong>
+            <span class="status-badge active">Ativa</span>
+          </div>
+          <span class="role-tag">Gerente de Salão</span>
+        </div>
+
+        <ul class="employee-meta">
+          <li><span>Login:</span> <strong>camila.gerente</strong></li>
+          <li><span>Turno:</span> <strong>Integral</strong></li>
+          <li><span>WhatsApp:</span> <strong>(11) 99123-4567</strong></li>
+        </ul>
+      </article>
+
+      <article class="employee-card active">
+        <div class="card-top">
+          <div class="avatar">RA</div>
+          <div class="card-actions">
+            <a href="#modal-editar-funcionario" class="btn-icon" title="Editar colaborador">✎</a>
+            <button type="button" class="btn-icon danger" title="Excluir colaborador">×</button>
+          </div>
+        </div>
+
+        <div class="employee-info">
+          <div class="name-row">
+            <strong>Rafael Almeida</strong>
+            <span class="status-badge active">Ativo</span>
+          </div>
+          <span class="role-tag">Garçom / Atendente</span>
+        </div>
+
+        <ul class="employee-meta">
+          <li><span>Login:</span> <strong>rafael.salao</strong></li>
+          <li><span>Turno:</span> <strong>Jantar (17h - 00h)</strong></li>
+          <li><span>WhatsApp:</span> <strong>(11) 98456-1122</strong></li>
+        </ul>
+      </article>
+
+      <article class="employee-card active">
+        <div class="card-top">
+          <div class="avatar">BF</div>
+          <div class="card-actions">
+            <a href="#modal-editar-funcionario" class="btn-icon" title="Editar colaborador">✎</a>
+            <button type="button" class="btn-icon danger" title="Excluir colaborador">×</button>
+          </div>
+        </div>
+
+        <div class="employee-info">
+          <div class="name-row">
+            <strong>Beatriz Ferreira</strong>
+            <span class="status-badge active">Ativa</span>
+          </div>
+          <span class="role-tag">Operadora de Caixa</span>
+        </div>
+
+        <ul class="employee-meta">
+          <li><span>Login:</span> <strong>bia.caixa</strong></li>
+          <li><span>Turno:</span> <strong>Almoço (10h - 16h)</strong></li>
+          <li><span>WhatsApp:</span> <strong>(11) 97788-3344</strong></li>
+        </ul>
+      </article>
+
+      <article class="employee-card active">
+        <div class="card-top">
+          <div class="avatar">TS</div>
+          <div class="card-actions">
+            <a href="#modal-editar-funcionario" class="btn-icon" title="Editar colaborador">✎</a>
+            <button type="button" class="btn-icon danger" title="Excluir colaborador">×</button>
+          </div>
+        </div>
+
+        <div class="employee-info">
+          <div class="name-row">
+            <strong>Thiago Santos</strong>
+            <span class="status-badge active">Ativo</span>
+          </div>
+          <span class="role-tag">Chef de Cozinha</span>
+        </div>
+
+        <ul class="employee-meta">
+          <li><span>Login:</span> <strong>thiago.chef</strong></li>
+          <li><span>Turno:</span> <strong>Jantar (17h - 00h)</strong></li>
+          <li><span>WhatsApp:</span> <strong>(11) 96655-9900</strong></li>
+        </ul>
+      </article>
+
+      <article class="employee-card inactive">
+        <div class="card-top">
+          <div class="avatar avatar-muted">JP</div>
+          <div class="card-actions">
+            <a href="#modal-editar-funcionario" class="btn-icon" title="Editar colaborador">✎</a>
+            <button type="button" class="btn-icon danger" title="Excluir colaborador">×</button>
+          </div>
+        </div>
+
+        <div class="employee-info">
+          <div class="name-row">
+            <strong>João Pedro</strong>
+            <span class="status-badge inactive">Inativo</span>
+          </div>
+          <span class="role-tag">Recepcionista</span>
+        </div>
+
+        <ul class="employee-meta">
+          <li><span>Login:</span> <strong>joao.recepcao</strong></li>
+          <li><span>Turno:</span> <strong>Jantar (17h - 00h)</strong></li>
+          <li><span>WhatsApp:</span> <strong>(11) 95544-2211</strong></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <div id="modal-novo-funcionario" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Novo funcionário</h3>
+        <a href="#" class="modal-close" aria-label="Fechar modal">×</a>
+      </div>
+
+      <form class="modal-form" action="#" method="post">
+        <p class="modal-desc">Cadastre os dados de acesso e o cargo do colaborador para liberar o sistema.</p>
+
+        <div class="field-modal">
+          <label for="nome-completo">Nome completo</label>
+          <input type="text" id="nome-completo" name="nome" placeholder="Ex: Lucas Oliveira" required />
+        </div>
+
+        <div class="field-row">
+          <div class="field-modal">
+            <label for="cpf">CPF</label>
+            <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" required />
+          </div>
+
+          <div class="field-modal">
+            <label for="telefone">Telefone / WhatsApp</label>
+            <input type="tel" id="telefone" name="telefone" placeholder="(11) 98888-7777" required />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-modal">
+            <label for="cargo">Cargo / Função</label>
+            <select id="cargo" name="cargo">
+              <option value="garcom" selected>Garçom / Atendente</option>
+              <option value="gerente">Gerente de Salão</option>
+              <option value="caixa">Operador de Caixa</option>
+              <option value="cozinha">Cozinha / Chef</option>
+              <option value="recepcao">Recepcionista</option>
+            </select>
+          </div>
+
+          <div class="field-modal">
+            <label for="turno">Turno</label>
+            <select id="turno" name="turno">
+              <option value="almoco">Almoço (10h - 16h)</option>
+              <option value="jantar" selected>Jantar (17h - 00h)</option>
+              <option value="integral">Integral</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-modal">
+            <label for="login-acesso">Login de acesso</label>
+            <input type="text" id="login-acesso" name="login" placeholder="Ex: lucas.garcom" required />
+          </div>
+
+          <div class="field-modal">
+            <label for="senha-inicial">Senha provisória</label>
+            <input type="password" id="senha-inicial" name="senha" placeholder="••••••••" required />
+          </div>
+        </div>
+
+        <label class="checkbox-field">
+          <input type="checkbox" name="ativo" checked />
+          <span>Cadastro ativo imediatamente</span>
+        </label>
+
+        <label class="checkbox-field">
+          <input type="checkbox" name="enviar_credenciais" checked />
+          <span>Enviar login e senha via WhatsApp</span>
+        </label>
+
+        <div class="modal-actions">
+          <a href="#" class="btn-cancel">Cancelar</a>
+          <button type="submit" class="btn-save">Cadastrar Funcionário</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-editar-funcionario" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Editar Colaborador</h3>
+        <a href="#" class="modal-close" aria-label="Fechar modal">×</a>
+      </div>
+
+      <form class="modal-form" action="#" method="post">
+        <div class="field-modal">
+          <label for="edit-nome">Nome completo</label>
+          <input type="text" id="edit-nome" name="nome" value="Rafael Almeida" required />
+        </div>
+
+        <div class="field-row">
+          <div class="field-modal">
+            <label for="edit-cargo">Cargo</label>
+            <select id="edit-cargo" name="cargo">
+              <option value="garcom" selected>Garçom / Atendente</option>
+              <option value="gerente">Gerente de Salão</option>
+              <option value="caixa">Operador de Caixa</option>
+              <option value="cozinha">Cozinha / Chef</option>
+            </select>
+          </div>
+
+          <div class="field-modal">
+            <label for="edit-status">Status de acesso</label>
+            <select id="edit-status" name="status">
+              <option value="ativo" selected>Ativo</option>
+              <option value="inativo">Inativo (Bloqueado)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-modal">
+          <label for="edit-nova-senha">Redefinir senha</label>
+          <input type="password" id="edit-nova-senha" name="nova_senha" placeholder="Nova senha provisória" />
+        </div>
+
+        <div class="modal-actions">
+          <a href="#" class="btn-cancel">Cancelar</a>
+          <button type="submit" class="btn-save">Salvar Alterações</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-permissoes" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Permissões por Cargo</h3>
+        <a href="#" class="modal-close" aria-label="Fechar modal">×</a>
+      </div>
+
+      <form class="modal-form" action="#" method="post">
+        <p class="modal-desc">Defina o que o cargo <strong>Garçom / Atendente</strong> pode acessar no sistema:</p>
+
+        <div class="perm-list">
+          <label class="perm-item">
+            <input type="checkbox" checked />
+            <span>Criar e confirmar reservas de mesas</span>
+          </label>
+          <label class="perm-item">
+            <input type="checkbox" checked />
+            <span>Juntar ou transferir mesas no salão</span>
+          </label>
+          <label class="perm-item">
+            <input type="checkbox" />
+            <span>Adicionar ou excluir mesas do mapa</span>
+          </label>
+          <label class="perm-item">
+            <input type="checkbox" />
+            <span>Cadastrar ou remover funcionários</span>
+          </label>
+        </div>
+
+        <div class="modal-actions">
+          <a href="#" class="btn-cancel">Fechar</a>
+          <button type="submit" class="btn-save">Salvar Permissões</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+</body>
+</html>

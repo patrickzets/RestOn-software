@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RestON - Estoque</title>
+    <link rel="stylesheet" href="estoque.css">
+</head>
+<body>
+<aside class="sidebar">
+    <a class="brand" href="#" aria-label="RestON">
+        <span class="brand-logo">▰</span>
+        <strong>RestON</strong>
+    </a>
+
+    <nav class="navigation" aria-label="Menu principal">
+        <p class="section-title">Operação</p>
+        <a href="#"><span class="icon">⌂</span>Visão geral</a>
+        <a href="#"><span class="icon">⌘</span>Mesas</a>
+        <a href="#"><span class="icon">▣</span>Reservas</a>
+        <a href="#"><span class="icon">▤</span>Comandas</a>
+        <a href="#"><span class="icon">◇</span>Cozinha</a>
+
+        <p class="section-title">Financeiro</p>
+        <a href="#"><span class="icon">▣</span>Caixa</a>
+        <a href="#"><span class="icon">⌁</span>Relatórios</a>
+
+        <p class="section-title">Gestão</p>
+        <a href="#"><span class="icon">▥</span>Cardápio</a>
+        <a class="active" href="#"><span class="icon">◇</span>Estoque</a>
+        <a href="#"><span class="icon">♧</span>Equipe</a>
+        <a href="#"><span class="icon">✓</span>Auditoria</a>
+    </nav>
+</aside>
+
+<main class="page">
+    <header class="topbar">
+        <span>Gestão</span>
+        <span class="chevron">›</span>
+        <strong>Estoque</strong>
+    </header>
+
+    <section class="content">
+        <h1>Estoque</h1>
+
+        <div class="controls">
+            <div class="filters" role="group" aria-label="Filtros do estoque">
+                <button class="pill active" type="button">Controlados <span>6</span></button>
+                <button class="pill" type="button">Em alerta <span class="red">2</span></button>
+                <button class="pill" type="button">Sem controle <span>16</span></button>
+            </div>
+
+            <label class="search">
+                <span aria-hidden="true">⌕</span>
+                <input type="search" placeholder="Buscar produto" aria-label="Buscar produto">
+            </label>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                <tr>
+                    <th>Produto</th>
+                    <th>Saldo</th>
+                    <th>Mínimo</th>
+                    <th>Situação</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><strong>Guaraná Lata</strong><small>Bebidas</small></td>
+                    <td>0</td>
+                    <td>10</td>
+                    <td><span class="status exhausted">Esgotado</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Cerveja Artesanal IPA</strong><small>Bebidas</small></td>
+                    <td>4</td>
+                    <td>8</td>
+                    <td><span class="status low">Baixo</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Água com gás</strong><small>Bebidas</small></td>
+                    <td>14</td>
+                    <td>10</td>
+                    <td><span class="status ok">Em dia</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Água sem gás</strong><small>Bebidas</small></td>
+                    <td>46</td>
+                    <td>15</td>
+                    <td><span class="status ok">Em dia</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Cerveja Long Neck</strong><small>Bebidas</small></td>
+                    <td>34</td>
+                    <td>12</td>
+                    <td><span class="status ok">Em dia</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Refrigerante Lata</strong><small>Bebidas</small></td>
+                    <td>29</td>
+                    <td>10</td>
+                    <td><span class="status ok">Em dia</span></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>

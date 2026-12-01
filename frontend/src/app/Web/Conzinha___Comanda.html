@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RestON - Cozinha</title>
+    <link rel="stylesheet" href="style2.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="sidebar-top">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <div class="toggle-dot"></div>
+                </div>
+                <span class="logo-text">RestON</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-group">
+                    <span class="nav-group-title">Operação</span>
+                    <ul>
+                        <li><a href="#"><i data-lucide="home"></i> Visão geral</a></li>
+                        <li><a href="#"><i data-lucide="layout-grid"></i> Mesas</a></li>
+                        <li><a href="#"><i data-lucide="calendar"></i> Reservas</a></li>
+                        <li><a href="#"><i data-lucide="receipt"></i> Comandas</a></li>
+                        <li class="active"><a href="#"><i data-lucide="chef-hat"></i> Cozinha</a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-group">
+                    <span class="nav-group-title">Financeiro</span>
+                    <ul>
+                        <li><a href="#"><i data-lucide="wallet"></i> Caixa</a></li>
+                        <li><a href="#"><i data-lucide="bar-chart-2"></i> Relatórios</a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-group">
+                    <span class="nav-group-title">Gestão</span>
+                    <ul>
+                        <li><a href="#"><i data-lucide="book-open"></i> Cardápio</a></li>
+                        <li><a href="#"><i data-lucide="box"></i> Estoque</a></li>
+                        <li><a href="#"><i data-lucide="users"></i> Equipe</a></li>
+                        <li><a href="#"><i data-lucide="check"></i> Auditoria</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+
+
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar">A</div>
+                <div class="user-info">
+                    <span class="user-name">Administrador</span>
+                    <span class="user-role">Administrador</span>
+                </div>
+            </div>
+            <div class="user-actions">
+                <a href="#">Alterar senha</a>
+                <a href="#">Sair</a>
+            </div>
+        </div>
+    </aside>
+
+
+    <main class="main-content">
+        <header class="top-header">
+            <div class="breadcrumb">
+                <span class="muted">Operação</span>
+                <span class="separator">&rsaquo;</span>
+                <span class="current">Cozinha</span>
+            </div>
+        </header>
+
+
+        <div class="content-body">
+            <div class="kds-board">
+
+                <div class="kds-header">
+                    <div class="kds-title-area">
+                        <h1>Cozinha</h1>
+                        <p>Os pedidos mais antigos vêm primeiro. Toque em Pronto quando o pedido sair do balcão.</p>
+                    </div>
+
+                    <div class="kds-controls">
+                        <div class="filter-pills">
+                            <button class="pill active">Cozinha <span class="pill-count">2</span></button>
+                            <button class="pill">Bar <span class="pill-count">2</span></button>
+                            <button class="pill">Todos <span class="pill-count">4</span></button>
+                        </div>
+                        <button class="sound-toggle-btn">Som ligado</button>
+                    </div>
+                </div>
+
+
+                <div class="kds-section">
+                    <div class="section-label">
+                        <span>Na fila</span>
+                        <span class="count-badge">2</span>
+                    </div>
+
+                    <div class="tickets-grid">
+
+                        <div class="ticket-card">
+                            <div class="ticket-header-delayed">
+                                <span class="table-name">Mesa 2</span>
+                                <div class="time-block">
+                                    <span class="elapsed-time">3 h 03</span>
+                                    <span class="delay-warning">atrasado há 2 h 28</span>
+                                </div>
+                            </div>
+
+                            <div class="ticket-body">
+                                <ul class="order-items">
+                                    <li><span class="qty">1×</span> <span class="item-name">Moqueca de Peixe</span></li>
+                                    <li><span class="qty">1×</span> <span class="item-name">Batata Frita</span></li>
+                                </ul>
+                            </div>
+
+                            <div class="ticket-footer">
+                                <button class="btn-ready">Pronto</button>
+                            </div>
+                        </div>
+
+
+                        <div class="ticket-card">
+                            <div class="ticket-header-delayed">
+                                <span class="table-name">Mesa 4</span>
+                                <div class="time-block">
+                                    <span class="elapsed-time">3 h 01</span>
+                                    <span class="delay-warning">atrasado há 2 h 46</span>
+                                </div>
+                            </div>
+
+                            <div class="ticket-body">
+                                <ul class="order-items">
+                                    <li><span class="qty">1×</span> <span class="item-name">Pastel de Queijo</span></li>
+                                    <li><span class="qty">1×</span> <span class="item-name">Calabresa Acebolada</span></li>
+                                </ul>
+                            </div>
+
+                            <div class="ticket-footer">
+                                <button class="btn-ready">Pronto</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="kds-section ready-section">
+                    <div class="section-label">
+                        <span>Prontos, esperando o garçom</span>
+                        <span class="count-badge">0</span>
+                    </div>
+
+                    <div class="empty-ready-box">
+                        Nada esperando retirada.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script>
+    lucide.createIcons();
+</script>
+</body>
+</html>

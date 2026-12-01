@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RestON - Comandas</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="logo-container">
+            <div class="logo-icon">
+                <div class="toggle-dot"></div>
+            </div>
+            <span class="logo-text">RestON</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-group">
+                <span class="nav-group-title">Operação</span>
+                <ul>
+                    <li><a href="#"><i data-lucide="home"></i> Visão geral</a></li>
+                    <li><a href="#"><i data-lucide="layout-grid"></i> Mesas</a></li>
+                    <li><a href="#"><i data-lucide="calendar"></i> Reservas</a></li>
+                    <li class="active"><a href="#"><i data-lucide="receipt"></i> Comandas</a></li>
+                    <li><a href="#"><i data-lucide="chef-hat"></i> Cozinha</a></li>
+                </ul>
+            </div>
+
+            <div class="nav-group">
+                <span class="nav-group-title">Financeiro</span>
+                <ul>
+                    <li><a href="#"><i data-lucide="wallet"></i> Caixa</a></li>
+                    <li><a href="#"><i data-lucide="bar-chart-2"></i> Relatórios</a></li>
+                </ul>
+            </div>
+
+            <div class="nav-group">
+                <span class="nav-group-title">Gestão</span>
+                <ul>
+                    <li><a href="#"><i data-lucide="book-open"></i> Cardápio</a></li>
+                    <li><a href="#"><i data-lucide="box"></i> Estoque</a></li>
+                    <li><a href="#"><i data-lucide="users"></i> Equipe</a></li>
+                    <li><a href="#"><i data-lucide="check"></i> Auditoria</a></li>
+                </ul>
+            </div>
+        </nav>
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="top-header">
+            <div class="breadcrumb">
+                <span class="muted">Operação</span>
+                <span class="separator">&rsaquo;</span>
+                <span class="current">Comandas</span>
+            </div>
+        </header>
+
+
+        <div class="content-body">
+            <h1 class="page-title">Comandas</h1>
+
+
+            <div class="controls-bar">
+                <div class="tabs">
+                    <button class="tab active">Abertas</button>
+                    <button class="tab">Fechadas</button>
+                    <button class="tab">Canceladas</button>
+                    <button class="tab">Todas</button>
+                </div>
+
+                <div class="search-box">
+                    <input type="text" placeholder="Buscar por código ou mesa">
+                </div>
+            </div>
+
+
+            <div class="orders-container">
+                <!-- Mesa 2 -->
+                <div class="table-section">
+                    <div class="table-header">
+                        <h2>Mesa 2</h2>
+                        <span class="time-info">sentados há 3 h 58</span>
+                    </div>
+
+                    <div class="order-row">
+                        <div class="order-info">
+                            <strong>Comanda 1</strong>
+                            <span class="order-code">C-00144</span>
+                            <span class="time-info">aberta há 3 h 58</span>
+                        </div>
+                        <div class="order-actions">
+                            <span class="badge-warning">1 na cozinha/bar</span>
+                            <span class="order-price">R$ 199,98</span>
+                        </div>
+                    </div>
+
+                    <div class="order-row">
+                        <div class="order-info">
+                            <strong>Comanda 2</strong>
+                            <span class="order-code">C-00145</span>
+                            <span class="time-info">aberta há 3 h 58</span>
+                        </div>
+                        <div class="order-actions">
+                            <span class="badge-warning">1 na cozinha/bar</span>
+                            <span class="order-price">R$ 113,30</span>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="table-section">
+                    <div class="table-header">
+                        <h2>Mesa 4</h2>
+                        <span class="time-info">sentados há 3 h 15</span>
+                    </div>
+
+                    <div class="order-row no-border">
+                        <div class="order-info">
+                            <strong>Comanda 1</strong>
+                            <span class="order-code">C-00146</span>
+                            <span class="time-info">aberta há 3 h 15</span>
+                        </div>
+                        <div class="order-actions">
+                            <span class="badge-warning">2 na cozinha/bar</span>
+                            <span class="order-price">R$ 192,39</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script>
+    lucide.createIcons();
+</script>
+</body>
+</html>

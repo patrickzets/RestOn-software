@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RestON - Cardápio</title>
+    <link rel="stylesheet" href="style5.css">
+</head>
+<body>
+<aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-icon">▣</span><strong>RestON</strong></a>
+
+    <nav class="menu">
+        <p class="menu-title">Operação</p>
+        <a href="#"><span>⌂</span>Visão geral</a>
+        <a href="#"><span>⌘</span>Mesas</a>
+        <a href="#"><span>▣</span>Reservas</a>
+        <a href="#"><span>▤</span>Comandas</a>
+        <a href="#"><span>◇</span>Cozinha</a>
+
+        <p class="menu-title">Financeiro</p>
+        <a href="#"><span>▣</span>Caixa</a>
+        <a href="#"><span>⌁</span>Relatórios</a>
+
+        <p class="menu-title">Gestão</p>
+        <a class="active" href="#"><span>▣</span>Cardápio</a>
+        <a href="#"><span>◇</span>Estoque</a>
+        <a href="#"><span>♧</span>Equipe</a>
+        <a href="#"><span>✓</span>Auditoria</a>
+    </nav>
+
+    <div class="account">
+        <div class="avatar">A</div>
+        <div><strong>Administrador</strong><small>Administrador</small></div>
+    </div>
+    <div class="account-actions"><a href="#">Alterar senha</a><a href="#">Sair</a></div>
+</aside>
+
+<main class="page">
+    <header class="topbar"><span>Gestão</span><b>›</b><strong>Cardápio</strong></header>
+
+    <section class="content">
+        <div class="title-row">
+            <h1>Cardápio</h1>
+            <div class="actions"><button class="secondary">Categorias</button><button class="primary">＋ Novo produto</button></div>
+        </div>
+
+        <div class="filters">
+            <button class="chip selected">Todos <span>22</span></button>
+            <button class="chip">Pratos <span>4</span></button>
+            <button class="chip">Porções <span>5</span></button>
+            <button class="chip">Bebidas <span>7</span></button>
+            <button class="chip">Drinques <span>4</span></button>
+            <button class="chip">Sobremesas <span>2</span></button>
+        </div>
+
+        <div class="toolbar">
+            <label class="search"><span>⌕</span><input type="search" placeholder="Buscar produto"></label>
+            <label class="archived"><input type="checkbox"> Mostrar arquivados</label>
+            <div class="view"><button class="selected">Cards</button><button>Lista</button></div>
+        </div>
+
+        <div class="catalog">
+            <article class="card">
+                <div class="photo"><img src="https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=600&q=80" alt="Água com gás"><span>Sem preparo</span></div>
+                <div class="card-body"><div class="name-price"><h2>Água com gás</h2><b>R$ 6,00</b></div><p>Garrafa 500 ml.</p><div class="card-footer"><span></span><label class="switch"><input checked type="checkbox"><i></i></label></div></div>
+            </article>
+
+            <article class="card">
+                <div class="photo"><img src="https://images.unsplash.com/photo-1606168094336-48f205276929?auto=format&fit=crop&w=600&q=80" alt="Água sem gás"><span>Sem preparo</span></div>
+                <div class="card-body"><div class="name-price"><h2>Água sem gás</h2><b>R$ 5,00</b></div><p>Garrafa 500 ml.</p><div class="card-footer"><span></span><label class="switch"><input checked type="checkbox"><i></i></label></div></div>
+            </article>
+
+            <article class="card">
+                <div class="photo"><img src="https://images.unsplash.com/photo-1560512823-829485b8bf24?auto=format&fit=crop&w=600&q=80" alt="Aperol Spritz"><span>Bar</span></div>
+                <div class="card-body"><div class="name-price"><h2>Aperol Spritz</h2><b>R$ 36,00</b></div><p>Aperol, espumante e água com gás, com laranja.</p><div class="card-footer"><small>◷ 5 min</small><label class="switch"><input checked type="checkbox"><i></i></label></div></div>
+            </article>
+
+            <article class="card">
+                <div class="photo"><img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=600&q=80" alt="Batata Frita"><span>Cozinha</span></div>
+                <div class="card-body"><div class="name-price"><h2>Batata Frita</h2><b>R$ 29,90</b></div><p>Porção grande de batata frita com molho da casa.</p><div class="card-footer"><small>◷ 15 min</small><label class="switch"><input checked type="checkbox"><i></i></label></div></div>
+            </article>
+
+            <article class="card">
+                <div class="photo"><img src="https://images.unsplash.com/photo-1625943553852-781c6dd46faa?auto=format&fit=crop&w=600&q=80" alt="Bolinho de Bacalhau"><span>Cozinha</span></div>
+                <div class="card-body"><div class="name-price"><h2>Bolinho de Bacalhau</h2><b>R$ 44,90</b></div><p>Porção com 8 bolinhos de bacalhau.</p><div class="card-footer"><small>◷ 18 min</small><label class="switch"><input checked type="checkbox"><i></i></label></div></div>
+            </article>
+
+            <article class="card">
+                <div class="photo"><img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80" alt="Brownie com Sorvete"><span>Cozinha</span></div>
+                <div class="card-body"><div class="name-price"><h2>Brownie com Sorvete</h2><b>R$ 26,00</b></div><p>Brownie quente com sorvete de creme.</p><div class="card-footer"><small>◷ 8 min</small><label class="switch"><input checked type="checkbox"><i></i></label></div></div>
+            </article>
+
+            <article class="card">
+                <div class="photo"><img src="https://images.unsplash.com/photo-1595981267035-7b04ca84a82d?auto=format&fit=crop&w=600&q=80" alt="Caipirinha de Limão"><span>Bar</span></div>
+                <div class="card-body"><div class="name-price"><h2>Caipirinha de Limão</h2><b>R$ 24,00</b></div><p>Cachaça, limão, açúcar e gelo.</p><div class="card-footer"><small>◷ 6 min</small><label class="switch"><input checked type="checkbox"><i></i></label></div></div>
+            </article>
+
+            <article class="card">
+                <div class="photo"><img src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=600&q=80" alt="Calabresa Acebolada"><span>Cozinha</span></div>
+                <div class="card-body"><div class="name-price"><h2>Calabresa Acebolada</h2><b>R$ 36,00</b></div><p>Calabresa na chapa com cebola e pão.</p><div class="card-footer"><small>◷ 15 min</small><label class="switch"><input checked type="checkbox"><i></i></label></div></div>
+            </article>
+
+            <article class="card">
+                <div class="photo"><img src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=600&q=80" alt="Cerveja Artesanal IPA"><span>Sem preparo</span></div>
+                <div class="card-body"><div class="name-price"><h2>Cerveja Artesanal IPA</h2><b>R$ 28,00</b></div><p>Garrafa 500 ml de cerveja artesanal IPA.</p><div class="card-footer"><span></span><label class="switch"><input checked type="checkbox"><i></i></label></div></div>
+            </article>
+
+            <article class="card">
+                <div class="photo"><img src="https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=600&q=80" alt="Cerveja Long Neck"><span>Sem preparo</span></div>
+                <div class="card-body"><div class="name-price"><h2>Cerveja Long Neck</h2><b>R$ 12,00</b></div><p>Long neck gelada 330 ml.</p><div class="card-footer"><span></span><label class="switch"><input checked type="checkbox"><i></i></label></div></div>
+            </article>
+        </div>
+    </section>
+</main>
+</body>
+</html>

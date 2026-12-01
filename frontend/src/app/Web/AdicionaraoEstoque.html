@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RestON - Adicionar produto ao estoque</title>
+    <link rel="stylesheet" href="adicionar-produto.css">
+</head>
+<body>
+<aside class="sidebar">
+    <a class="brand" href="#" aria-label="RestON">
+        <span class="brand-logo">▰</span>
+        <strong>RestON</strong>
+    </a>
+
+    <nav class="navigation" aria-label="Menu principal">
+        <p class="section-title">Operação</p>
+        <a href="#"><span class="icon">⌂</span>Visão geral</a>
+        <a href="#"><span class="icon">⌘</span>Mesas</a>
+        <a href="#"><span class="icon">▣</span>Reservas</a>
+        <a href="#"><span class="icon">▤</span>Comandas</a>
+        <a href="#"><span class="icon">◇</span>Cozinha</a>
+
+        <p class="section-title">Financeiro</p>
+        <a href="#"><span class="icon">▣</span>Caixa</a>
+        <a href="#"><span class="icon">⌁</span>Relatórios</a>
+
+        <p class="section-title">Gestão</p>
+        <a href="#"><span class="icon">▥</span>Cardápio</a>
+        <a class="active" href="#"><span class="icon">◇</span>Estoque</a>
+        <a href="#"><span class="icon">♧</span>Equipe</a>
+        <a href="#"><span class="icon">✓</span>Auditoria</a>
+    </nav>
+
+    <footer class="account-area">
+        <div class="account">
+            <span class="avatar">A</span>
+            <div><strong>Administrador</strong><small>Administrador</small></div>
+        </div>
+        <div class="account-actions"><a href="#">Alterar senha</a><a href="#">Sair</a></div>
+    </footer>
+</aside>
+
+<main class="page">
+    <header class="topbar">
+        <span>Gestão</span><span class="chevron">›</span>
+        <a href="estoque.html">Estoque</a><span class="chevron">›</span>
+        <strong>Novo produto</strong>
+    </header>
+
+    <section class="content">
+        <div class="title-row">
+            <div>
+                <h1>Adicionar produto ao estoque</h1>
+                <p>Cadastre um novo item e defina como o estoque será controlado.</p>
+            </div>
+            <a class="back-button" href="estoque.html">← Voltar</a>
+        </div>
+
+        <form class="product-form" id="productForm">
+            <section class="panel">
+                <div class="panel-heading">
+                    <span class="panel-icon">▤</span>
+                    <div><h2>Informações do produto</h2><p>Dados básicos para identificar o item.</p></div>
+                </div>
+
+                <div class="form-grid">
+                    <label class="field field-wide">
+                        <span>Nome do produto <b>*</b></span>
+                        <input name="nome" type="text" placeholder="Ex.: Guaraná Lata" required>
+                    </label>
+
+                    <label class="field">
+                        <span>Categoria <b>*</b></span>
+                        <select name="categoria" required>
+                            <option value="">Selecione</option>
+                            <option>Bebidas</option>
+                            <option>Alimentos</option>
+                            <option>Ingredientes</option>
+                            <option>Limpeza</option>
+                            <option>Embalagens</option>
+                            <option>Outros</option>
+                        </select>
+                    </label>
+
+                    <label class="field">
+                        <span>Unidade de medida <b>*</b></span>
+                        <select name="unidade" required>
+                            <option value="">Selecione</option>
+                            <option>Unidade</option>
+                            <option>Quilograma</option>
+                            <option>Grama</option>
+                            <option>Litro</option>
+                            <option>Mililitro</option>
+                            <option>Caixa</option>
+                            <option>Pacote</option>
+                        </select>
+                    </label>
+
+                    <label class="field field-wide">
+                        <span>Descrição</span>
+                        <textarea name="descricao" rows="3" placeholder="Informações adicionais sobre o produto"></textarea>
+                    </label>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <span class="panel-icon">◇</span>
+                    <div><h2>Controle de estoque</h2><p>Informe o saldo inicial e o nível mínimo desejado.</p></div>
+                </div>
+
+                <div class="stock-toggle">
+                    <div><strong>Controlar estoque deste produto</strong><small>Ative para acompanhar saldo e receber alertas.</small></div>
+                    <label class="switch"><input id="controlStock" type="checkbox" checked><i></i></label>
+                </div>
+
+                <div class="form-grid stock-fields" id="stockFields">
+                    <label class="field">
+                        <span>Saldo inicial <b>*</b></span>
+                        <input name="saldo" type="number" min="0" step="0.01" value="0" required>
+                    </label>
+
+                    <label class="field">
+                        <span>Estoque mínimo <b>*</b></span>
+                        <input name="minimo" type="number" min="0" step="0.01" value="0" required>
+                        <small>Um alerta será exibido ao atingir este valor.</small>
+                    </label>
+
+                    <label class="field">
+                        <span>Custo unitário</span>
+                        <div class="money-input"><span>R$</span><input name="custo" type="number" min="0" step="0.01" placeholder="0,00"></div>
+                    </label>
+
+                    <label class="field">
+                        <span>Código/SKU</span>
+                        <input name="sku" type="text" placeholder="Ex.: BEB-001">
+                    </label>
+                </div>
+            </section>
+
+            <section class="panel compact-panel">
+                <div class="panel-heading">
+                    <span class="panel-icon">⌂</span>
+                    <div><h2>Armazenamento</h2><p>Facilite a localização física do produto.</p></div>
+                </div>
+
+                <div class="form-grid">
+                    <label class="field">
+                        <span>Local de armazenamento</span>
+                        <input name="local" type="text" placeholder="Ex.: Depósito principal">
+                    </label>
+                    <label class="field">
+                        <span>Fornecedor</span>
+                        <input name="fornecedor" type="text" placeholder="Nome do fornecedor">
+                    </label>
+                </div>
+            </section>
+
+            <div class="form-actions">
+                <button class="button secondary" type="reset">Limpar</button>
+                <a class="button secondary" href="estoque.html">Cancelar</a>
+                <button class="button primary" type="submit">＋ Adicionar produto</button>
+            </div>
+        </form>
+    </section>
+</main>
+
+<div class="toast" id="toast" role="status">Produto adicionado ao estoque.</div>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RestON - Auditoria</title>
+  <link rel="stylesheet" href="auditoria.css">
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="#" aria-label="RestON">
+    <span class="brand-logo">▰</span>
+    <strong>RestON</strong>
+  </a>
+
+  <nav class="navigation" aria-label="Menu principal">
+    <p class="section-title">Operação</p>
+    <a href="#"><span class="icon">⌂</span>Visão geral</a>
+    <a href="#"><span class="icon">⌘</span>Mesas</a>
+    <a href="#"><span class="icon">▣</span>Reservas</a>
+    <a href="#"><span class="icon">▤</span>Comandas</a>
+    <a href="#"><span class="icon">◇</span>Cozinha</a>
+
+    <p class="section-title">Financeiro</p>
+    <a href="#"><span class="icon">▣</span>Caixa</a>
+    <a href="#"><span class="icon">⌁</span>Relatórios</a>
+
+    <p class="section-title">Gestão</p>
+    <a href="#"><span class="icon">▥</span>Cardápio</a>
+    <a href="#"><span class="icon">◇</span>Estoque</a>
+    <a href="#"><span class="icon">♧</span>Equipe</a>
+    <a class="active" href="#"><span class="icon">✓</span>Auditoria</a>
+  </nav>
+
+  <footer class="account-area">
+    <div class="account">
+      <span class="avatar">A</span>
+      <div>
+        <strong>Administrador</strong>
+        <small>Administrador</small>
+      </div>
+    </div>
+    <div class="account-actions">
+      <a href="#">Alterar senha</a>
+      <a href="#">Sair</a>
+    </div>
+  </footer>
+</aside>
+
+<main class="page">
+  <header class="topbar">
+    <span>Gestão</span>
+    <span class="chevron">›</span>
+    <strong>Auditoria</strong>
+  </header>
+
+  <section class="content">
+    <h1>Auditoria</h1>
+
+    <form class="filter-form">
+      <input type="search" placeholder="Filtrar por ação, ex.: LOGIN_FALHA" aria-label="Filtrar auditoria">
+      <button type="submit">Filtrar</button>
+    </form>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+        <tr>
+          <th>Data e hora</th>
+          <th>Quem</th>
+          <th>Ação</th>
+          <th>Sobre</th>
+          <th>Detalhes</th>
+          <th>IP</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr><td>06/11/2026 18:59:59</td><td>admin</td><td>Entrou no sistema</td><td>funcionario #1</td><td></td><td>0:0:0:0:0:0:0:1</td></tr>
+        <tr><td>06/11/2026 18:49:44</td><td>admin</td><td>Entrou no sistema</td><td>funcionario #1</td><td></td><td>0:0:0:0:0:0:0:1</td></tr>
+        <tr><td>06/11/2026 18:48:36</td><td>admin</td><td>Entrou no sistema</td><td>funcionario #1</td><td></td><td>0:0:0:0:0:0:0:1</td></tr>
+        <tr><td>06/11/2026 18:48:11</td><td>garcom1</td><td>Entrou no sistema</td><td>funcionario #3</td><td></td><td>0:0:0:0:0:0:0:1</td></tr>
+        <tr><td>06/11/2026 18:47:44</td><td>admin</td><td>Entrou no sistema</td><td>funcionario #1</td><td></td><td>0:0:0:0:0:0:0:1</td></tr>
+        <tr><td>06/11/2026 18:04:27</td><td>sistema</td><td>Reserva marcada como não compareceu</td><td>reserva #1</td><td>mesa=5, inicio=2026-11-06T19:00:00Z</td><td></td></tr>
+        <tr><td>06/11/2026 17:32:36</td><td>admin</td><td>Entrou no sistema</td><td>funcionario #1</td><td></td><td>0:0:0:0:0:0:0:1</td></tr>
+        <tr><td>06/11/2026 17:32:24</td><td>gerente</td><td>Saiu do sistema</td><td>funcionario #2</td><td></td><td>0:0:0:0:0:0:0:1</td></tr>
+        <tr><td>06/11/2026 17:32:21</td><td>admin</td><td>Trocou a própria senha</td><td>funcionario #1</td><td></td><td>0:0:0:0:0:0:0:1</td></tr>
+        <tr><td>06/11/2026 17:32:20</td><td>admin</td><td>Entrou no sistema</td><td>funcionario #1</td><td></td><td>0:0:0:0:0:0:0:1</td></tr>
+        <tr><td>06/11/2026 16:17:40</td><td>gerente</td><td>Entrou no sistema</td><td>funcionario #2</td><td></td><td>0:0:0:0:0:0:0:1</td></tr>
+        <tr><td>06/11/2026 16:17:34</td><td>garcom1</td><td>Saiu do sistema</td><td>funcionario #3</td><td></td><td>0:0:0:0:0:0:0:1</td></tr>
+        <tr><td>06/11/2026 16:16:51</td><td>garcom1</td><td>Entrou no sistema</td><td>funcionario #3</td><td></td><td>0:0:0:0:0:0:0:1</td></tr>
+        <tr><td>06/11/2026 16:13:50</td><td>gerente</td><td>Saiu do sistema</td><td>funcionario #2</td><td></td><td>0:0:0:0:0:0:0:1</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+</body>
+</html>
