@@ -11,6 +11,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+// Registro imutável de cada entrada, saída ou ajuste no saldo de um produto
 @Entity
 @Table(name = "movimentacao_estoque")
 public class MovimentacaoEstoque {
@@ -30,6 +31,7 @@ public class MovimentacaoEstoque {
     @Column(nullable = false, updatable = false)
     private int variacao;
 
+    // Retrato do estoque logo após esta movimentação para reconstruir o histórico
     @Column(name = "saldo_apos", nullable = false, updatable = false)
     private int saldoApos;
 
