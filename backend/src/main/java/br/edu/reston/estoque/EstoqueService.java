@@ -21,6 +21,7 @@ import br.edu.reston.estoque.dto.MovimentacaoResposta;
 import br.edu.reston.funcionario.Funcionario;
 import br.edu.reston.funcionario.FuncionarioRepository;
 
+// Regras de movimentação, validação de saldo e rastreabilidade do estoque
 @Service
 public class EstoqueService {
 
@@ -42,6 +43,7 @@ public class EstoqueService {
         return produtos.findAllByAtivoTrueOrderByNomeAsc().stream().map(EstoqueResposta::de).toList();
     }
 
+    // Retorna as 50 últimas movimentações resolvendo os nomes dos funcionários em uma única consulta
     @Transactional(readOnly = true)
     public List<MovimentacaoResposta> historico(Long produtoId) {
         buscar(produtoId);
@@ -101,7 +103,7 @@ public class EstoqueService {
         return EstoqueResposta.de(produto);
     }
 
-    // Chamado pelo pedido: o produto precisa estar travado (ver ProdutoRepository.travar)
+    // Chamado pelo pedido: o produto precisa estar travado via ProdutoRepository.travar
     public void baixar(Produto produto, int quantidade, String motivo, Long funcionarioId) {
         if (!produto.isControlaEstoque()) {
             return;
@@ -115,6 +117,7 @@ public class EstoqueService {
         movimentacoes.save(new MovimentacaoEstoque(produto.getId(), TipoMovimentacao.SAIDA_PEDIDO, -quantidade, novo, motivo, funcionarioId));
     }
 
+    // Repõe o saldo quando um item ou pedido é cancelado; também exige produto travado previamente
     public void devolver(Produto produto, int quantidade, String motivo, Long funcionarioId) {
         if (!produto.isControlaEstoque()) {
             return;
@@ -128,6 +131,7 @@ public class EstoqueService {
         return produtos.findById(id).orElseThrow(() -> new NaoEncontradoException("Produto não encontrado."));
     }
 
+    // Bloqueio pessimista no banco para evitar corrida de saldo entre pedidos simultâneos
     private Produto travar(Long id) {
         return produtos.travar(List.of(id)).stream().findFirst()
                 .orElseThrow(() -> new NaoEncontradoException("Produto não encontrado."));
