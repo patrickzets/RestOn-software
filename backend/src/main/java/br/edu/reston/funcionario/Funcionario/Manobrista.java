@@ -1,5 +1,6 @@
 package Colaboradores;
 
+// Especialização de Funcionarios para serviço de estacionamento com registro de CNH
 public class Manobrista extends Funcionarios {
     private String cnh;
 
