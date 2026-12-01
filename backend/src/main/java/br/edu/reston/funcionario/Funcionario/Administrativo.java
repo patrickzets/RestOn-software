@@ -1,5 +1,6 @@
 package Colaboradores;
 
+// Especialização de Funcionarios para colaboradores da área administrativa
 public class Administrativo extends Funcionarios {
     private String setor;
 
