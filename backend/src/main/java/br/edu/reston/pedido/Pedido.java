@@ -20,6 +20,7 @@ import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
 
+// Agrupamento de itens enviados para um setor de preparo com rastreio de status e autor
 @Entity
 @Table(name = "pedido")
 public class Pedido {
@@ -28,7 +29,7 @@ public class Pedido {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Comanda em que o pedido foi lançado (a cobrança de cada item pode mudar de comanda depois)
+    // Comanda em que o pedido foi lançado; a cobrança de cada item pode mudar de comanda depois
     @ManyToOne(optional = false)
     private Comanda comanda;
 
@@ -50,10 +51,12 @@ public class Pedido {
     @OrderBy("id")
     private List<ItemPedido> itens = new ArrayList<>();
 
+    // Evita conflitos quando cozinha, bar e salão atualizam o status simultaneamente
     @Version
     private Long version;
 
     protected Pedido() {
+        // Exigido pelo JPA
     }
 
     public Pedido(Comanda comanda, DestinoPreparo destino, StatusPedido status, Long criadoPor) {
