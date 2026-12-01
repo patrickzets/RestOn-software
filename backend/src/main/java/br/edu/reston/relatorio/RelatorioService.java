@@ -26,13 +26,14 @@ import br.edu.reston.relatorio.Relatorios.VendaPorGarcom;
 import br.edu.reston.relatorio.Relatorios.VendaPorHora;
 import br.edu.reston.relatorio.Relatorios.Vendas;
 
+// Consultas analíticas para o painel operacional diário e relatórios históricos de faturamento
 @Service
 public class RelatorioService {
 
     private static final ZoneId FUSO = ZoneId.of("America/Sao_Paulo");
     private static final int MAXIMO_DE_DIAS = 366;
 
-    // O faturamento conta comandas fechadas (total gravado no fechamento), no dia em que fecharam
+    // O faturamento conta comandas fechadas pelo total gravado no encerramento, no dia em que fecharam
     private static final String COMANDA_NO_PERIODO = "c.status = 'FECHADA' and c.fechada_em >= ? and c.fechada_em < ?";
 
     private final JdbcTemplate jdbc;
@@ -41,6 +42,7 @@ public class RelatorioService {
         this.jdbc = jdbc;
     }
 
+    // Consolida indicadores do dia atual, status de operação em tempo real, curva horária e top produtos
     @Transactional(readOnly = true)
     public Painel painel() {
         LocalDate hoje = LocalDate.now(FUSO);
@@ -65,6 +67,7 @@ public class RelatorioService {
                 maisVendidos(inicio, fim, 5));
     }
 
+    // Gera o relatório de vendas para o intervalo informado, assumindo os últimos 7 dias como padrão
     @Transactional(readOnly = true)
     public Vendas vendas(LocalDate de, LocalDate ate) {
         LocalDate hoje = LocalDate.now(FUSO);
