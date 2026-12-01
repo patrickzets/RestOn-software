@@ -20,6 +20,7 @@ import br.edu.reston.funcionario.dto.FuncionarioResposta;
 import br.edu.reston.funcionario.dto.NovoFuncionarioRequest;
 import br.edu.reston.funcionario.dto.SenhaProvisoriaResposta;
 
+// Regras de negócio para cadastro, hierarquia de perfis, bloqueios e credenciais de funcionários
 @Service
 public class FuncionarioService {
 
@@ -40,7 +41,7 @@ public class FuncionarioService {
         return repositorio.findAllByOrderByNomeAsc().stream().map(FuncionarioResposta::de).toList();
     }
 
-
+    // Cadastra o funcionário com senha provisória gerada automaticamente e registra auditoria
     @Transactional
     public FuncionarioCriadoResposta criar(NovoFuncionarioRequest dados, FuncionarioDetalhes autor) {
         garantirQuePodeAtribuirPerfil(dados.perfil(), autor);
@@ -79,7 +80,6 @@ public class FuncionarioService {
         return FuncionarioResposta.de(alvo);
     }
 
-
     @Transactional
     public FuncionarioResposta bloquear(Long id, FuncionarioDetalhes autor) {
         Funcionario alvo = buscarParaAcao(id, autor, "bloquear");
@@ -115,7 +115,7 @@ public class FuncionarioService {
         return FuncionarioResposta.de(alvo);
     }
 
-
+    // Gera nova senha temporária, zera tentativas falhas e exige troca no próximo login
     @Transactional
     public SenhaProvisoriaResposta redefinirSenha(Long id, FuncionarioDetalhes autor) {
         Funcionario alvo = buscarParaAcao(id, autor, "redefinir a senha de");
@@ -127,6 +127,7 @@ public class FuncionarioService {
         return new SenhaProvisoriaResposta(senha);
     }
 
+    // Valida a senha atual, aplica a política de complexidade e remove a marca de senha provisória
     @Transactional
     public void trocarPropriaSenha(Long id, String senhaAtual, String novaSenha) {
         Funcionario f = buscar(id);
@@ -142,7 +143,6 @@ public class FuncionarioService {
         auditoria.registrar(f.getId(), f.getLogin(), "SENHA_ALTERADA", "funcionario", String.valueOf(f.getId()), null);
     }
 
-
     @Transactional
     public void registrarAcessoOk(Long id) {
         Funcionario f = buscar(id);
@@ -150,6 +150,7 @@ public class FuncionarioService {
         f.setTentativasFalha(0);
     }
 
+    // Incrementa falhas consecutivas e bloqueia automaticamente a conta ao atingir o limite
     @Transactional
     public void registrarFalhaDeLogin(String login) {
         Optional<Funcionario> achado = repositorio.findByLoginIgnoreCase(login);
@@ -170,11 +171,11 @@ public class FuncionarioService {
         }
     }
 
-
     private Funcionario buscar(Long id) {
         return repositorio.findById(id).orElseThrow(() -> new NaoEncontradoException("Funcionário não encontrado."));
     }
 
+    // Impede que um gestor bloqueie, desative ou redefina a própria conta ou contas superiores
     private Funcionario buscarParaAcao(Long id, FuncionarioDetalhes autor, String verbo) {
         Funcionario alvo = buscar(id);
         garantirQuePodeGerenciar(alvo, autor);
@@ -196,6 +197,7 @@ public class FuncionarioService {
         }
     }
 
+    // Garante que o sistema nunca fique sem um administrador ativo e desbloqueado
     private void garantirQueSobraOutroAdministrador(Funcionario alvo) {
         boolean alvoAindaEntra = alvo.isAtivo() && !alvo.isBloqueado();
         if (alvo.getPerfil() == Perfil.ADMIN && alvoAindaEntra
