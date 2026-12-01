@@ -1,5 +1,6 @@
 package Colaboradores;
 
+// Especialização de Funcionarios para equipe de limpeza e conservação por turno
 public class Limpeza extends Funcionarios {
     private String turno;
 
