@@ -6,6 +6,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
+// Dados iniciais para cadastro de funcionário; a senha provisória é gerada automaticamente no serviço
 public record NovoFuncionarioRequest(
         @NotBlank(message = "Informe o nome.")
         @Size(min = 2, max = 120, message = "O nome deve ter de 2 a 120 caracteres.")
