@@ -1,5 +1,6 @@
 package Colaboradores;
 
+// Especialização de Funcionarios para profissionais da cozinha e preparo de pratos
 public class Cozinheira extends Funcionarios {
     private String especialidadeCulinaria;
 
