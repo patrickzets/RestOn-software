@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RestON - Cadastro de Empresa</title>
+    <!-- Carregamento da fonte Geist para fidelidade ao Design System v5 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --acc: #D13F1A;
+            --acc-ink: #A82E10;
+            --ink: #171512;
+            --bg-surface: #FAF9F6;
+            --white: #FFFFFF;
+            --gray-border: #D6D3CD;
+            --gray-text: #57534E;
+            --error-bg: #FEF2F2;
+            --error-border: #FCA5A5;
+            --error-text: #991B1B;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Geist', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-surface);
+            color: var(--ink);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 32px 16px;
+            background-image: radial-gradient(var(--gray-border) 1.5px, transparent 1.5px);
+            background-size: 28px 28px;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 720px;
+            background-color: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 16px 36px rgba(23, 21, 18, 0.08);
+            padding: 48px;
+            border: 1px solid rgba(214, 211, 205, 0.5);
+        }
+
+        /* Topo do Card com Logo e Link de Login */
+        .card-header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--ink);
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .marca {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--acc);
+            color: var(--white);
+            font-weight: 700;
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            letter-spacing: 0.04em;
+        }
+
+        .login-link {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--acc);
+            text-decoration: none;
+        }
+
+        .login-link:hover {
+            text-decoration: underline;
+        }
+
+        .form-header {
+            margin-bottom: 28px;
+        }
+
+        .form-header h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 6px;
+            letter-spacing: -0.02em;
+        }
+
+        .form-header p {
+            font-size: 14px;
+            color: var(--gray-text);
+        }
+
+        /* Alertas de erro / validação */
+        .status-alert {
+            display: none;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.4;
+            margin-bottom: 24px;
+            font-weight: 500;
+            background-color: var(--error-bg);
+            color: var(--error-text);
+            border: 1px solid var(--error-border);
+        }
+
+        .status-alert.visible {
+            display: block;
+        }
+
+        .section-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--acc);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin: 24px 0 12px 0;
+            grid-column: span 2;
+            border-bottom: 1px solid #E5E7EB;
+            padding-bottom: 6px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--ink);
+            margin-bottom: 6px;
+            letter-spacing: 0.04em;
+        }
+
+        input, select {
+            height: 42px;
+            padding: 0 14px;
+            border: 1.5px solid var(--gray-border);
+            border-radius: 10px;
+            font-size: 14px;
+            color: var(--ink);
+            background-color: var(--white);
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+
+        input:focus-visible, select:focus-visible {
+            outline: none;
+            border-color: var(--ink);
+            box-shadow: 0 0 0 3px rgba(23, 21, 18, 0.2);
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding-right: 76px;
+        }
+
+        .show-btn {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            padding: 6px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: var(--gray-text);
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .show-btn:hover {
+            color: var(--ink);
+            background-color: #F3F4F6;
+        }
+
+        .hint-text {
+            font-size: 12px;
+            color: var(--gray-text);
+            margin-top: 4px;
+        }
+
+        .checkbox-group {
+            grid-column: span 2;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-top: 8px;
+            font-size: 13px;
+            color: var(--gray-text);
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            border-radius: 4px;
+            cursor: pointer;
+            accent-color: var(--ink);
+            margin-top: 2px;
+        }
+
+        .checkbox-group a {
+            color: var(--acc);
+            text-decoration: underline;
+            font-weight: 500;
+        }
+
+        .btn-submit {
+            grid-column: span 2;
+            height: 46px;
+            background-color: var(--ink);
+            color: var(--white);
+            border: 2px solid transparent;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: background-color 0.2s;
+            box-shadow: 0 4px 10px rgba(23, 21, 18, 0.15);
+        }
+
+        .btn-submit:hover {
+            background-color: #000000;
+        }
+
+        .btn-submit:focus-visible {
+            outline: 2px solid var(--acc);
+            outline-offset: 2px;
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 24px;
+                border-radius: 12px;
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-group.full-width,
+            .section-title,
+            .checkbox-group,
+            .btn-submit {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<main class="main-container" aria-labelledby="cadastro-heading">
+    <header class="card-header-top">
+        <a href="login.html" class="logo-area" aria-label="RestON - Página inicial">
+            <span class="logo-text">Rest</span>
+            <span class="marca">ON</span>
+        </a>
+        <a href="login.html" class="login-link">Já possui uma empresa? Fazer login</a>
+    </header>
+
+    <div class="form-header">
+        <h1 id="cadastro-heading">Cadastre seu Restaurante</h1>
+        <p>Preencha os dados da empresa e crie sua conta de administrador para começar.</p>
+    </div>
+
+    <div id="status-alert" class="status-alert" role="alert" aria-live="assertive"></div>
+
+    <form class="form-grid" id="cadastro-form" novalidate>
+        <!-- Informações Principais -->
+        <div class="section-title">Informações do Estabelecimento</div>
+
+        <div class="form-group full-width">
+            <label for="nome_restaurante">Nome do Restaurante / Fantasia</label>
+            <input type="text" id="nome_restaurante" name="nome_restaurante" placeholder="Ex: Cantina Bella Napoli" required autocomplete="organization">
+        </div>
+
+        <div class="form-group">
+            <label for="cnpj">CNPJ</label>
+            <input type="text" id="cnpj" name="cnpj" placeholder="00.000.000/0001-00" required autocomplete="tax-id">
+        </div>
+
+        <div class="form-group">
+            <label for="telefone">Telefone / WhatsApp</label>
+            <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" required autocomplete="tel">
+        </div>
+
+        <div class="form-group">
+            <label for="categoria">Tipo de Estabelecimento</label>
+            <select id="categoria" name="categoria" required>
+                <option value="" disabled selected>Selecione...</option>
+                <option value="restaurante">Restaurante</option>
+                <option value="lanchonete">Lanchonete / Hamburgueria</option>
+                <option value="pizzaria">Pizzaria</option>
+                <option value="bar">Bar / Pub</option>
+                <option value="cafeteria">Cafeteria / Doceria</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="responsavel">Nome do Gerente / Responsável</label>
+            <input type="text" id="responsavel" name="responsavel" placeholder="Seu nome completo" required autocomplete="name">
+        </div>
+
+        <!-- Localização -->
+        <div class="section-title">Localização</div>
+
+        <div class="form-group">
+            <label for="cep">CEP</label>
+            <input type="text" id="cep" name="cep" placeholder="00000-000" required autocomplete="postal-code">
+        </div>
+
+        <div class="form-group">
+            <label for="logradouro">Logradouro (Rua / Av.)</label>
+            <input type="text" id="logradouro" name="logradouro" placeholder="Ex: Rua das Flores" required autocomplete="address-line1">
+        </div>
+
+        <div class="form-group">
+            <label for="numero">Número</label>
+            <input type="text" id="numero" name="numero" placeholder="Ex: 123" required>
+        </div>
+
+        <div class="form-group">
+            <label for="complemento">Complemento</label>
+            <input type="text" id="complemento" name="complemento" placeholder="Ex: Sala 2, Loja B" autocomplete="address-line2">
+        </div>
+
+        <div class="form-group">
+            <label for="bairro">Bairro</label>
+            <input type="text" id="bairro" name="bairro" placeholder="Ex: Centro" required>
+        </div>
+
+        <div class="form-group">
+            <label for="cidade">Cidade</label>
+            <input type="text" id="cidade" name="cidade" placeholder="Ex: Goiânia" required autocomplete="address-level2">
+        </div>
+
+        <div class="form-group">
+            <label for="uf">Estado (UF)</label>
+            <select id="uf" name="uf" required autocomplete="address-level1">
+                <option value="" disabled selected>UF</option>
+                <option value="GO">GO</option>
+                <option value="SP">SP</option>
+                <option value="RJ">RJ</option>
+                <option value="MG">MG</option>
+                <option value="RS">RS</option>
+                <option value="PR">PR</option>
+                <!-- Demais UFs conforme necessidade -->
+            </select>
+        </div>
+
+        <!-- Credenciais de Acesso -->
+        <div class="section-title">Credenciais de Administrador</div>
+
+        <div class="form-group">
+            <label for="login">Login de Acesso</label>
+            <input type="text" id="login" name="login" placeholder="Ex: gerente.napoli" required autocomplete="username" minlength="3" maxlength="40">
+            <span class="hint-text">3 a 40 caracteres (letras, números, . _ -)</span>
+        </div>
+
+        <div class="form-group">
+            <label for="senha">Senha</label>
+            <div class="input-wrapper">
+                <input type="password" id="senha" name="senha" placeholder="Mínimo 10 caracteres" required autocomplete="new-password" minlength="10">
+                <button type="button" id="toggle-password" class="show-btn" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button>
+            </div>
+            <span class="hint-text">Mínimo 10 caracteres (com letras e números)</span>
+        </div>
+
+        <div class="checkbox-group">
+            <input type="checkbox" id="termos" name="termos" required>
+            <label for="termos">
+                Concordo com os <a href="../docs/LGPD.md" target="_blank" rel="noopener">Termos de Uso e Política de Privacidade</a> do RestON.
+            </label>
+        </div>
+
+        <button type="submit" class="btn-submit">Cadastrar Empresa</button>
+    </form>
+</main>
+
+<script>
+    const form = document.getElementById('cadastro-form');
+    const senhaInput = document.getElementById('senha');
+    const loginInput = document.getElementById('login');
+    const toggleBtn = document.getElementById('toggle-password');
+    const statusAlert = document.getElementById('status-alert');
+
+    // Botão Mostrar/Ocultar Senha com acessibilidade ARIA
+    toggleBtn.addEventListener('click', () => {
+        const isHidden = senhaInput.type === 'password';
+        senhaInput.type = isHidden ? 'text' : 'password';
+        toggleBtn.textContent = isHidden ? 'Ocultar' : 'Mostrar';
+        toggleBtn.setAttribute('aria-pressed', String(isHidden));
+        toggleBtn.setAttribute('aria-label', isHidden ? 'Ocultar senha' : 'Mostrar senha');
+    });
+
+    // Validação de regras de senha e login no envio
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        statusAlert.className = 'status-alert';
+        statusAlert.textContent = '';
+
+        const loginVal = loginInput.value.trim();
+        const senhaVal = senhaInput.value;
+
+        // Validação de formato de login (letras, números, ., _, -)
+        const loginRegex = /^[a-zA-Z0-9._-]+$/;
+        if (!loginRegex.test(loginVal) || loginVal.length < 3) {
+            statusAlert.textContent = 'O login deve ter entre 3 e 40 caracteres e conter apenas letras, números, ponto, underscore ou hífen.';
+            statusAlert.classList.add('visible');
+            loginInput.focus();
+            return;
+        }
+
+        // Validação de política de senha forte (mínimo 10 caracteres, letras e números, sem conter o login)
+        if (senhaVal.length < 10 || !/[a-zA-Z]/.test(senhaVal) || !/[0-9]/.test(senhaVal)) {
+            statusAlert.textContent = 'A senha deve ter no mínimo 10 caracteres, incluindo letras e números.';
+            statusAlert.classList.add('visible');
+            senhaInput.focus();
+            return;
+        }
+
+        if (senhaVal.toLowerCase().includes(loginVal.toLowerCase())) {
+            statusAlert.textContent = 'Por segurança, a senha não pode conter o seu login.';
+            statusAlert.classList.add('visible');
+            senhaInput.focus();
+            return;
+        }
+
+        // Sucesso na simulação de envio
+        alert('Cadastro realizado com sucesso! Redirecionando para o login...');
+        form.reset();
+    });
+</script>
+
+</body>
+</html>
