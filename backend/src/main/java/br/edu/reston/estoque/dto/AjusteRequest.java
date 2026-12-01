@@ -6,6 +6,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
+// Dados para ajuste manual de inventário, substituindo o saldo pelo valor contado fisicamente
 public record AjusteRequest(
         @NotNull(message = "Informe a quantidade contada.")
         @Min(value = 0, message = "A quantidade não pode ser negativa.")
