@@ -1,5 +1,6 @@
 package Colaboradores;
 
+// Especialização de Funcionarios para atendimento de salão e controle de seção de mesas
 public class Garcom extends Funcionarios {
     private int numeroSecao;
 
