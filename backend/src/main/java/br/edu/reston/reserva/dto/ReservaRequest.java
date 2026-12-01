@@ -9,6 +9,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
+// Dados de entrada para agendamento ou edição de reserva de mesa
 public record ReservaRequest(
         @NotNull(message = "Escolha a mesa.")
         Long mesaId,
@@ -17,7 +18,7 @@ public record ReservaRequest(
         @Size(min = 2, max = 120, message = "O nome deve ter de 2 a 120 caracteres.")
         String nomeCliente,
 
-        // Pode vir vazio ao editar (quem não vê o telefone não consegue reenviá-lo); ao criar é obrigatório
+        // Pode vir vazio ao editar, pois perfis sem permissão de leitura do dado não conseguem reenviá-lo; na criação é obrigatório
         @Pattern(regexp = "^\\(?\\d{2}\\)?\\s?9?\\d{4}-?\\d{4}$", message = "Telefone inválido. Use o DDD e o número, como (11) 91234-5678.")
         String telefone,
 
