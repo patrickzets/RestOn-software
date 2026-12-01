@@ -22,6 +22,7 @@ import br.edu.reston.pedido.dto.StatusPedidoRequest;
 import br.edu.reston.pedido.dto.TransferirItemRequest;
 import jakarta.validation.Valid;
 
+// Endpoints para fila de preparo, atualização de status e gestão de itens do pedido
 @RestController
 @RequestMapping("/api/v1")
 @PreAuthorize("hasAnyRole('ADMIN', 'GERENTE', 'GARCOM', 'COZINHA', 'BARTENDER')")
@@ -33,6 +34,7 @@ public class PedidoController {
         this.servico = servico;
     }
 
+    // Lista pedidos ativos filtrados pelo setor de preparo ou pelo perfil do operador
     @GetMapping("/cozinha/pedidos")
     public List<PedidoResposta> emAndamento(@RequestParam(required = false) DestinoPreparo destino,
                                             @AuthenticationPrincipal FuncionarioDetalhes autor) {
@@ -45,6 +47,7 @@ public class PedidoController {
         return servico.mudarStatus(id, dados.status(), autor);
     }
 
+    // Cancela um item lançado exigindo justificativa, restrito ao salão e à gestão
     @PostMapping("/itens/{id}/cancelar")
     @PreAuthorize("hasAnyRole('ADMIN', 'GERENTE', 'GARCOM')")
     public PedidoResposta cancelarItem(@PathVariable Long id, @Valid @RequestBody CancelarItemRequest dados,
@@ -52,6 +55,7 @@ public class PedidoController {
         return servico.cancelarItem(id, dados.motivo(), autor);
     }
 
+    // Transfere a cobrança de um item para outra comanda aberta no atendimento
     @PostMapping("/itens/{id}/transferir")
     @PreAuthorize("hasAnyRole('ADMIN', 'GERENTE', 'GARCOM')")
     public ItemResposta transferirItem(@PathVariable Long id, @Valid @RequestBody TransferirItemRequest dados,
