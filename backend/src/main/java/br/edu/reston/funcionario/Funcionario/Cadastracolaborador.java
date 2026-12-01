@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
+// Gerencia o cadastro e a listagem em memória dos colaboradores via console
 public class Cadastracolaborador {
     private List<Funcionarios> listaFuncionarios;
 
@@ -16,6 +17,7 @@ public class Cadastracolaborador {
         System.out.println("\nFuncionário(a) " + funcionario.getNome() + " cadastrado(a) com sucesso!");
     }
 
+    // Exibe os dados básicos e identifica o cargo pelo nome da subclasse instanciada
     public void listarFuncionarios() {
         if (listaFuncionarios.isEmpty()) {
             System.out.println("\nNenhum funcionário cadastrado.");
@@ -44,6 +46,7 @@ public class Cadastracolaborador {
             System.out.print("Escolha uma opção: ");
 
             opcao = scanner.nextInt();
+            // Consome a quebra de linha residual antes da próxima leitura textual
             scanner.nextLine();
 
             switch (opcao) {
@@ -61,7 +64,6 @@ public class Cadastracolaborador {
                     int cargoOpcao = scanner.nextInt();
                     scanner.nextLine();
 
-
                     System.out.print("Digite o Nome: ");
                     String nome = scanner.nextLine();
 
@@ -72,7 +74,7 @@ public class Cadastracolaborador {
                     double salario = scanner.nextDouble();
                     scanner.nextLine();
 
-
+                    // Instancia a subclasse correspondente com seu atributo específico
                     switch (cargoOpcao) {
                         case 1:
                             System.out.print("Digite o Setor: ");
