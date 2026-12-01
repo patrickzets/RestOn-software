@@ -20,6 +20,7 @@ public class PedidoHistorico {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    // Colunas imutáveis para preservar a trilha de auditoria do preparo
     @Column(name = "pedido_id", nullable = false, updatable = false)
     private Long pedidoId;
 
@@ -38,6 +39,7 @@ public class PedidoHistorico {
     private Instant em = Instant.now();
 
     protected PedidoHistorico() {
+        // Exigido pelo JPA
     }
 
     public PedidoHistorico(Long pedidoId, StatusPedido statusAnterior, StatusPedido statusNovo, Long funcionarioId) {
