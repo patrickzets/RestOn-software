@@ -12,6 +12,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
+// Item individual de um pedido com preço congelado no lançamento, comanda de cobrança e controle de cancelamento
 @Entity
 @Table(name = "item_pedido")
 public class ItemPedido {
@@ -47,6 +48,7 @@ public class ItemPedido {
     private String motivoCancelamento;
 
     protected ItemPedido() {
+        // Exigido pelo JPA
     }
 
     public ItemPedido(Pedido pedido, Comanda comanda, Produto produto, int quantidade, String observacao) {
